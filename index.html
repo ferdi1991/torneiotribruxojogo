@@ -1,0 +1,3271 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torneio Tribruxo - Edição Aniversário de 20 Anos</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cinzel', 'Georgia', serif;
+      background: 
+        url('https://lh3.googleusercontent.com/d/1eiMVNf420vf2ANp_oiiEsbkGCCrbQGg5') center center / cover no-repeat fixed,
+        radial-gradient(circle at 20% 80%, rgba(139, 69, 19, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(25, 25, 112, 0.3) 0%, transparent 50%),
+        linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(1px 1px at 20px 30px, rgba(255, 215, 0, 0.4), transparent),
+        radial-gradient(1px 1px at 40px 70px, rgba(255, 255, 255, 0.3), transparent),
+        radial-gradient(1px 1px at 90px 40px, rgba(255, 215, 0, 0.5), transparent),
+        radial-gradient(1px 1px at 130px 80px, rgba(255, 255, 255, 0.2), transparent),
+        radial-gradient(1px 1px at 160px 30px, rgba(255, 215, 0, 0.3), transparent),
+        radial-gradient(1px 1px at 180px 60px, rgba(255, 255, 255, 0.25), transparent);
+      background-repeat: repeat;
+      background-size: 200px 120px;
+      animation: sparkle 25s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.6;
+    }
+
+    @keyframes sparkle {
+      0% { transform: translateY(0px); opacity: 0.6; }
+      100% { transform: translateY(-120px); opacity: 0; }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tournament-card {
+      background: 
+        linear-gradient(145deg, rgba(139, 69, 19, 0.15) 0%, rgba(0, 0, 0, 0.8) 100%),
+        radial-gradient(circle at center, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+      border-radius: 25px;
+      padding: 50px;
+      box-shadow: 
+        0 25px 80px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 215, 0, 0.2),
+        0 0 50px rgba(255, 215, 0, 0.1);
+      border: 3px solid;
+      border-image: linear-gradient(45deg, #d4af37, #b8860b, #daa520, #d4af37) 1;
+      position: relative;
+      backdrop-filter: blur(10px);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .tournament-title {
+      font-size: 38px;
+      font-weight: bold;
+      margin: 0 0 15px 0;
+      background: linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #b8860b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+      letter-spacing: 2px;
+      font-family: 'Cinzel', serif;
+      animation: fadeInTitle 2s ease-in;
+    }
+
+    @keyframes fadeInTitle {
+      0% { opacity: 0; transform: translateY(-20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .tournament-subtitle {
+      font-size: 20px;
+      color: #e8e8e8;
+      margin: 0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      font-style: italic;
+      animation: fadeInSubtitle 2s ease-in 0.5s both;
+    }
+
+    @keyframes fadeInSubtitle {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .presenter-card {
+      background: rgba(0, 0, 0, 0.7);
+      border: 2px solid #d4af37;
+      border-radius: 15px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+      margin: 30px 0;
+      animation: fadeInCard 2s ease-in 1s both;
+    }
+
+    .presenter-content {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .presenter-image {
+      flex-shrink: 0;
+    }
+
+    .presenter-image img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #d4af37;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    }
+
+    .presenter-info {
+      flex: 1;
+      min-width: 250px;
+      text-align: center;
+    }
+
+    .presenter-name {
+      font-size: 28px;
+      color: #d4af37;
+      margin: 0 0 10px 0;
+      font-family: 'Cinzel', serif;
+      text-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);
+    }
+
+    .presenter-role {
+      font-size: 16px;
+      color: #e8e8e8;
+      font-style: italic;
+      margin: 0 0 15px 0;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: rgba(212, 175, 55, 0.15);
+      border: 2px solid #d4af37;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -20px;
+      top: 20px;
+      width: 0;
+      height: 0;
+      border-top: 15px solid transparent;
+      border-bottom: 15px solid transparent;
+      border-right: 20px solid #d4af37;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      left: -16px;
+      top: 22px;
+      width: 0;
+      height: 0;
+      border-top: 13px solid transparent;
+      border-bottom: 13px solid transparent;
+      border-right: 18px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .speech-bubble-right::before {
+      left: auto;
+      right: -20px;
+      border-right: none;
+      border-left: 20px solid #d4af37;
+    }
+
+    .speech-bubble-right::after {
+      left: auto;
+      right: -16px;
+      border-right: none;
+      border-left: 18px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .presenter-quote {
+      font-size: 15px;
+      color: #e8e8e8;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .about-card {
+      background: rgba(0, 0, 0, 0.7);
+      border: 2px solid #d4af37;
+      border-radius: 15px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+      margin: 30px 0;
+      animation: fadeInCard 2s ease-in 1s both;
+    }
+
+    @keyframes fadeInCard {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .about-title {
+      font-size: 26px;
+      color: #d4af37;
+      margin: 0 0 20px 0;
+      font-family: 'Cinzel', serif;
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);
+    }
+
+    .about-content {
+      font-size: 16px;
+      color: #e8e8e8;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .about-content p {
+      margin: 0 0 15px 0;
+    }
+
+    .wheel-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 40px 0;
+      position: relative;
+    }
+
+    .wheel-title {
+      font-size: 28px;
+      color: #d4af37;
+      margin-bottom: 30px;
+      font-family: 'Cinzel', serif;
+      text-shadow: 0 2px 15px rgba(212, 175, 55, 0.6);
+      text-align: center;
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      margin-bottom: 30px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-top: 40px solid #d4af37;
+      filter: drop-shadow(0 5px 15px rgba(212, 175, 55, 0.8));
+      z-index: 10;
+      animation: pointerBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes pointerBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0px); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    .wheel-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.8));
+      transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    }
+
+    .wheel-svg.spinning {
+      transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    }
+
+    .spin-button {
+      padding: 20px 60px;
+      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+      color: #000;
+      border: 3px solid #ffd700;
+      border-radius: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spin-button:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+      background: linear-gradient(135deg, #ffd700 0%, #d4af37 100%);
+    }
+
+    .spin-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: #666;
+      border-color: #999;
+    }
+
+    .challenge-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .challenge-modal.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .challenge-content {
+      background: linear-gradient(145deg, rgba(139, 69, 19, 0.2) 0%, rgba(0, 0, 0, 0.95) 100%);
+      border: 3px solid #d4af37;
+      border-radius: 25px;
+      padding: 50px;
+      max-width: 700px;
+      width: 90%;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.9), 0 0 50px rgba(212, 175, 55, 0.3);
+      animation: scaleIn 0.5s ease;
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .challenge-title {
+      font-size: 32px;
+      color: #d4af37;
+      text-align: center;
+      margin-bottom: 30px;
+      font-family: 'Cinzel', serif;
+      text-shadow: 0 2px 15px rgba(212, 175, 55, 0.6);
+    }
+
+    .chess-board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 2px;
+      background: #8B4513;
+      padding: 10px;
+      border-radius: 10px;
+      margin: 30px auto;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .chess-square {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .chess-square.light {
+      background: #f0d9b5;
+    }
+
+    .chess-square.dark {
+      background: #b58863;
+    }
+
+    .chess-square.selected {
+      background: #7fc97f !important;
+      box-shadow: inset 0 0 20px rgba(0, 255, 0, 0.5);
+    }
+
+    .chess-square.valid-move {
+      background: #ffeb3b !important;
+      cursor: pointer;
+    }
+
+    .chess-square.valid-move::after {
+      content: '●';
+      position: absolute;
+      color: rgba(0, 0, 0, 0.3);
+      font-size: 20px;
+    }
+
+    .chess-info {
+      text-align: center;
+      color: #e8e8e8;
+      font-size: 18px;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+
+    .chess-turn {
+      color: #d4af37;
+      font-size: 20px;
+    }
+
+    .challenge-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .challenge-btn {
+      padding: 15px 40px;
+      border: 2px solid;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Cinzel', serif;
+    }
+
+    .challenge-btn.accept {
+      background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+      color: white;
+      border-color: #28a745;
+    }
+
+    .challenge-btn.accept:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(40, 167, 69, 0.4);
+    }
+
+    .challenge-btn.decline {
+      background: linear-gradient(135deg, #dc3545 0%, #bd2130 100%);
+      color: white;
+      border-color: #dc3545;
+    }
+
+    .challenge-btn.decline:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(220, 53, 69, 0.4);
+    }
+
+    .invitation-letter {
+      background: linear-gradient(145deg, #f4e8d0 0%, #e8dcc0 100%);
+      border: 3px solid #8B4513;
+      border-radius: 15px;
+      padding: 40px;
+      color: #2c1810;
+      font-family: 'Courier New', monospace;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+      margin: 30px 0;
+      position: relative;
+      animation: letterAppear 1s ease;
+    }
+
+    @keyframes letterAppear {
+      from { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+      to { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .letter-seal {
+      position: absolute;
+      top: -30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: #8B0000;
+      border-radius: 50%;
+      border: 3px solid #d4af37;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .letter-content {
+      font-size: 16px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .letter-signature {
+      margin-top: 30px;
+      font-style: italic;
+      text-align: right;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .footer-disclaimer {
+      margin-top: 30px;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.5);
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      font-size: 11px;
+      color: #999;
+      text-align: center;
+      line-height: 1.4;
+      font-style: italic;
+    }
+
+    .intro-screen, .schools-screen, .goblet-screen, .wheel-screen, .quiz-screen, .riddle-screen, .result-screen {
+      display: none;
+    }
+
+    .intro-screen.active, .schools-screen.active, .goblet-screen.active, .wheel-screen.active, .quiz-screen.active, .riddle-screen.active, .result-screen.active {
+      display: block;
+    }
+
+    .riddle-container {
+      margin: 40px 0;
+    }
+
+    .riddle-images-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+
+    .riddle-presenter-layout {
+      margin: 30px 0;
+    }
+
+    .riddle-presenter-content {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .riddle-presenter-speech {
+      flex: 1;
+      min-width: 300px;
+      max-width: 500px;
+    }
+
+    .riddle-presenter-image {
+      flex-shrink: 0;
+      background: rgba(0, 0, 0, 0.5);
+      border: 3px solid #d4af37;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 230px;
+      width: 200px;
+    }
+
+    .riddle-presenter-image img {
+      max-width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .riddle-image-box {
+      background: rgba(0, 0, 0, 0.5);
+      border: 3px solid #d4af37;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 230px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 250px;
+      overflow: hidden;
+    }
+
+    .riddle-image-box img {
+      max-width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .riddle-plus {
+      font-size: 48px;
+      color: #d4af37;
+      font-weight: bold;
+      text-shadow: 0 2px 15px rgba(212, 175, 55, 0.6);
+    }
+
+    .riddle-text {
+      font-size: 22px;
+      color: #e8e8e8;
+      margin: 30px 0;
+      font-weight: bold;
+      text-align: center;
+      text-shadow: 0 2px 15px rgba(0, 0, 0, 0.8);
+      line-height: 1.6;
+      padding: 25px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 2px solid #d4af37;
+      border-radius: 15px;
+    }
+
+    .riddle-answer-input {
+      width: 100%;
+      max-width: 500px;
+      padding: 18px 25px;
+      font-size: 20px;
+      border: 3px solid #d4af37;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #ffd700;
+      font-family: 'Georgia', serif;
+      text-align: center;
+      transition: all 0.3s ease;
+      margin: 20px auto;
+      display: block;
+    }
+
+    .riddle-answer-input:focus {
+      outline: none;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+      border-color: #ffd700;
+    }
+
+    .riddle-answer-input::placeholder {
+      color: rgba(255, 215, 0, 0.5);
+    }
+
+    .riddle-answer-input.correct {
+      background: rgba(40, 167, 69, 0.3);
+      border-color: #28a745;
+      color: #d4edda;
+    }
+
+    .riddle-answer-input.incorrect {
+      background: rgba(220, 53, 69, 0.3);
+      border-color: #dc3545;
+      color: #f8d7da;
+    }
+
+    .riddle-submit-btn {
+      padding: 18px 50px;
+      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+      color: #000;
+      border: 3px solid #ffd700;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Cinzel', serif;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .riddle-submit-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+      background: linear-gradient(135deg, #ffd700 0%, #d4af37 100%);
+    }
+
+    .riddle-submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .riddle-feedback {
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 20px 0;
+      padding: 15px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .riddle-feedback.show {
+      display: block;
+    }
+
+    .riddle-feedback.correct {
+      background: rgba(40, 167, 69, 0.2);
+      border: 2px solid #28a745;
+      color: #d4edda;
+    }
+
+    .riddle-feedback.incorrect {
+      background: rgba(220, 53, 69, 0.2);
+      border: 2px solid #dc3545;
+      color: #f8d7da;
+    }
+
+    .schools-selection {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .school-card {
+      background: rgba(0, 0, 0, 0.7);
+      border: 3px solid #d4af37;
+      border-radius: 20px;
+      padding: 30px 20px;
+      width: 220px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .school-card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 20px 50px rgba(212, 175, 55, 0.5);
+      border-color: #ffd700;
+    }
+
+    .school-emblem {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .school-name {
+      font-size: 24px;
+      color: #d4af37;
+      margin: 15px 0 10px 0;
+      font-family: 'Cinzel', serif;
+      text-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);
+    }
+
+    .school-location {
+      font-size: 14px;
+      color: #aaa;
+      font-style: italic;
+    }
+
+    .school-details {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      margin: 40px 0;
+      animation: fadeInDetails 0.8s ease;
+    }
+
+    @keyframes fadeInDetails {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-emblem {
+      flex-shrink: 0;
+      background: rgba(0, 0, 0, 0.8);
+      border: 3px solid #d4af37;
+      border-radius: 15px;
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .detail-content {
+      flex: 1;
+    }
+
+    .detail-title {
+      font-size: 32px;
+      color: #d4af37;
+      margin: 0 0 20px 0;
+      font-family: 'Cinzel', serif;
+      text-shadow: 0 2px 15px rgba(212, 175, 55, 0.6);
+    }
+
+    .detail-description {
+      font-size: 18px;
+      color: #e8e8e8;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .back-btn {
+      padding: 15px 40px;
+      background: rgba(100, 100, 100, 0.5);
+      color: #e8e8e8;
+      border: 2px solid #666;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Cinzel', serif;
+      margin-left: 15px;
+    }
+
+    .back-btn:hover {
+      background: rgba(100, 100, 100, 0.8);
+      border-color: #999;
+      transform: translateY(-2px);
+    }
+
+    .houses-selection {
+      margin: 40px 0;
+    }
+
+    .houses-title {
+      font-size: 28px;
+      color: #d4af37;
+      text-align: center;
+      margin-bottom: 30px;
+      font-family: 'Cinzel', serif;
+      text-shadow: 0 2px 15px rgba(212, 175, 55, 0.6);
+    }
+
+    .houses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .house-card {
+      background: rgba(0, 0, 0, 0.7);
+      border: 3px solid #d4af37;
+      border-radius: 15px;
+      padding: 25px 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .house-card:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+      border-color: #ffd700;
+    }
+
+    .house-emblem {
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .house-name {
+      font-size: 20px;
+      color: #d4af37;
+      margin: 10px 0 0 0;
+      font-family: 'Cinzel', serif;
+      text-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);
+    }
+
+    .goblet-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 40px 0;
+      position: relative;
+    }
+
+    .goblet-instruction {
+      font-size: 24px;
+      color: #d4af37;
+      margin-bottom: 30px;
+      font-family: 'Cinzel', serif;
+      text-shadow: 0 2px 15px rgba(212, 175, 55, 0.6);
+      text-align: center;
+    }
+
+    .name-input-container {
+      margin: 30px 0;
+      text-align: center;
+    }
+
+    .name-input {
+      width: 100%;
+      max-width: 400px;
+      padding: 15px 20px;
+      font-size: 20px;
+      border: 3px solid #d4af37;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #ffd700;
+      font-family: 'Cinzel', serif;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .name-input:focus {
+      outline: none;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+      border-color: #ffd700;
+    }
+
+    .name-input::placeholder {
+      color: rgba(255, 215, 0, 0.5);
+    }
+
+    .submit-name-btn {
+      padding: 20px 50px;
+      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+      color: #000;
+      border: 3px solid #ffd700;
+      border-radius: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+      margin-top: 30px;
+    }
+
+    .submit-name-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+      background: linear-gradient(135deg, #ffd700 0%, #d4af37 100%);
+    }
+
+    .submit-name-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .goblet-display {
+      position: relative;
+      width: 300px;
+      height: 400px;
+      margin: 40px auto;
+    }
+
+    .blue-flame-particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #4169e1;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: particleRise 2s ease-out infinite;
+      box-shadow: 0 0 10px #4169e1;
+    }
+
+    @keyframes particleRise {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-200px) scale(0);
+        opacity: 0;
+      }
+    }
+
+    .blue-fire-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 320px;
+      height: 320px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0;
+      animation: fireRingAppear 3s ease-out forwards;
+    }
+
+    @keyframes fireRingAppear {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+      20% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      80% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+    }
+
+    .fire-flame {
+      position: absolute;
+      width: 20px;
+      height: 40px;
+      background: linear-gradient(to top, #0000CD, #4169E1, #87CEEB);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: flameFlicker 0.3s ease-in-out infinite alternate;
+      box-shadow: 0 0 20px #4169E1;
+    }
+
+    @keyframes flameFlicker {
+      0% {
+        transform: scaleY(1) scaleX(1);
+      }
+      100% {
+        transform: scaleY(1.2) scaleX(0.9);
+      }
+    }
+
+    .golden-sparks {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .spark {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #ffd700;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #ffd700;
+      animation: sparkFly 1.5s ease-out forwards;
+    }
+
+    @keyframes sparkFly {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+      }
+    }
+
+    .burned-paper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(145deg, #f4e8d0 0%, #d4a574 100%);
+      border: 2px solid #8B4513;
+      border-radius: 8px;
+      padding: 20px 30px;
+      font-family: 'Courier New', monospace;
+      font-size: 20px;
+      color: #2c1810;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      animation: paperEmerge 1.5s ease-out forwards;
+      opacity: 0;
+      filter: contrast(1.2) brightness(0.9);
+    }
+
+    @keyframes paperEmerge {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 100%) rotate(0deg) scale(0.5);
+      }
+      60% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(-5deg) scale(1.1);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(0deg) scale(1);
+      }
+    }
+
+    .hogwarts-letter {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: linear-gradient(145deg, #f4e8d0 0%, #e8dcc0 100%);
+      border: 3px solid #8B4513;
+      border-radius: 15px;
+      padding: 25px;
+      max-width: 450px;
+      width: 90%;
+      max-height: 85%;
+      overflow-y: auto;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.9);
+      z-index: 2000;
+      animation: letterAppearFront 1s ease-out 2s forwards;
+      opacity: 0;
+    }
+
+    @keyframes letterAppearFront {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0) rotate(-10deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      }
+    }
+
+    .letter-seal-top {
+      position: absolute;
+      top: -30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: #8B0000;
+      border-radius: 50%;
+      border: 3px solid #d4af37;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .letter-text {
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #2c1810;
+      text-align: center;
+    }
+
+    .letter-continue-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+      color: #000;
+      border: 3px solid #ffd700;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 25px;
+      font-family: 'Cinzel', serif;
+      opacity: 0;
+      animation: buttonFadeIn 1s ease-out 5s forwards;
+    }
+
+    @keyframes buttonFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .letter-continue-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+    }
+
+    .continue-btn {
+      width: 100%;
+      padding: 20px;
+      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+      color: #000;
+      border: 3px solid #ffd700;
+      border-radius: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      margin-top: 25px;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .continue-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+      background: linear-gradient(135deg, #ffd700 0%, #d4af37 100%);
+    }
+
+    .music-control {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+      border: 3px solid #ffd700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 24px;
+      z-index: 1000;
+      box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .music-control:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6);
+    }
+
+    .progress-section {
+      margin-bottom: 30px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 10px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      border: 2px solid #d4af37;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #d4af37 0%, #ffd700 50%, #b8860b 100%);
+      transition: width 0.5s ease;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+    }
+
+    .question-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .question-number {
+      font-size: 18px;
+      color: #d4af37;
+      font-weight: bold;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .timer {
+      font-size: 24px;
+      font-weight: bold;
+      color: #e74c3c;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 10px 20px;
+      border-radius: 25px;
+      border: 2px solid #e74c3c;
+      box-shadow: 0 0 20px rgba(231, 76, 60, 0.3);
+    }
+
+    .question-text {
+      font-size: 26px;
+      color: #e8e8e8;
+      margin-bottom: 30px;
+      font-weight: bold;
+      text-align: center;
+      text-shadow: 0 2px 15px rgba(0, 0, 0, 0.8);
+      line-height: 1.4;
+    }
+
+    .answers {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .answer-btn {
+      padding: 20px 30px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 2px solid #666;
+      border-radius: 12px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: left;
+      color: #e8e8e8;
+    }
+
+    .answer-btn:hover {
+      border-color: #d4af37;
+      background: rgba(212, 175, 55, 0.1);
+      transform: translateX(10px);
+    }
+
+    .answer-btn.correct {
+      background: rgba(40, 167, 69, 0.3);
+      border-color: #28a745;
+      color: #d4edda;
+    }
+
+    .answer-btn.incorrect {
+      background: rgba(220, 53, 69, 0.3);
+      border-color: #dc3545;
+      color: #f8d7da;
+    }
+
+    .result-container {
+      text-align: center;
+    }
+
+    .result-title {
+      font-size: 40px;
+      margin-bottom: 25px;
+      font-weight: bold;
+      font-family: 'Cinzel', serif;
+      text-shadow: 0 3px 15px rgba(0, 0, 0, 0.8);
+    }
+
+    .result-title.success {
+      background: linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #b8860b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .result-message {
+      font-size: 22px;
+      color: #e8e8e8;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .tournament-card {
+        padding: 30px 20px;
+      }
+      
+      .tournament-title {
+        font-size: 26px;
+      }
+
+      .wheel-wrapper {
+        width: 300px;
+        height: 300px;
+      }
+
+      .chess-board {
+        max-width: 300px;
+      }
+
+      .chess-square {
+        font-size: 24px;
+      }
+
+      .schools-selection {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .school-card {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .school-details {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .detail-emblem {
+        margin: 0 auto 20px auto;
+      }
+
+      .houses-grid {
+        grid-template-columns: 1fr;
+        max-width: 280px;
+      }
+
+      .presenter-content {
+        flex-direction: column;
+      }
+
+      .presenter-image img {
+        width: 150px;
+        height: 150px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Controle de Música -->
+  <div class="music-control" id="musicControl" title="Clique para tocar/pausar música">
+   🎵
+  </div>
+  <div class="container">
+   <div class="tournament-card"><!-- Tela Inicial - Sobre -->
+    <div class="intro-screen active" id="introScreen">
+     <div class="header">
+      <h1 class="tournament-title" id="tournamentTitle">Torneio Tribruxo</h1>
+      <p class="tournament-subtitle" id="tournamentSubtitle">Edição Aniversário de 20 Anos</p>
+     </div><!-- Card do Apresentador Cedrico -->
+     <div class="presenter-card">
+      <div class="presenter-content">
+       <div class="presenter-image"><img src="https://lh3.googleusercontent.com/d/1XkjdPJweyIZVO_IXFZdY27lLUDLG5Gl5" alt="Cedrico Diggory" onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+       </div>
+       <div class="presenter-info">
+        <h3 class="presenter-name">Cedrico Diggory</h3>
+        <p class="presenter-role">Apresentador Oficial do Torneio</p>
+        <div class="speech-bubble">
+         <p class="presenter-quote">"Bem-vindo ao Torneio Tribruxo! Prepare-se para enfrentar desafios que testarão sua coragem, inteligência e conhecimento do mundo mágico."</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Card da Apresentadora Fleur -->
+     <div class="presenter-card">
+      <div class="presenter-content" style="flex-direction: row-reverse;">
+       <div class="presenter-image"><img src="https://lh3.googleusercontent.com/d/1Wb34ohSYRnDmWhqg38sGb5oX7_aJymIB" alt="Fleur Delacour" onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+       </div>
+       <div class="presenter-info">
+        <h3 class="presenter-name">Fleur Delacour</h3>
+        <p class="presenter-role">Campeã de Beauxbatons</p>
+        <div class="speech-bubble speech-bubble-right">
+         <p class="presenter-quote"><strong>Sobre o Torneio:</strong><br><br><strong>Realização:</strong> Grupo Cine Videira<br><br><strong>Edição comemorativa de 20 anos</strong> do filme Harry Potter e o Cálice de Fogo.<br><br>
+           Você está prestes a representar sua escola no Torneio Tribruxo. Escolha sua escola e prove seu valor!</p>
+        </div>
+       </div>
+      </div>
+     </div><button class="continue-btn" id="continueToSchools">Escolher Minha Escola</button>
+     <div class="footer-disclaimer">
+      *Conteúdo de fã criado para fins culturais e de entretenimento. Harry Potter é marca da Warner Bros. Entertainment. Este jogo não é oficial.
+     </div>
+    </div><!-- Tela de Seleção de Escolas -->
+    <div class="schools-screen" id="schoolsScreen">
+     <div class="header">
+      <h1 class="tournament-title">Escolha Sua Escola</h1>
+      <p class="tournament-subtitle">Três escolas, um campeão</p>
+     </div>
+     <div id="schoolsSelection" class="schools-selection">
+      <div class="school-card" data-school="hogwarts">
+       <div class="school-emblem"><img src="https://lh3.googleusercontent.com/d/1olI5GEgo-q_fh-2ZuRNhmiyMbIrokwiO" alt="Hogwarts" style="width: 150px; height: 180px; object-fit: contain;" onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+       </div>
+       <h3 class="school-name">Hogwarts</h3>
+       <p class="school-location">Escócia, Reino Unido</p>
+      </div>
+      <div class="school-card" data-school="beauxbatons">
+       <div class="school-emblem"><img src="https://lh3.googleusercontent.com/d/1R2tt5xtNtzE5sKrawfr4aVNGSJv4KVDY" alt="Beauxbatons" style="width: 150px; height: 180px; object-fit: contain;" onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+       </div>
+       <h3 class="school-name">Beauxbatons</h3>
+       <p class="school-location">França</p>
+      </div>
+      <div class="school-card" data-school="durmstrang">
+       <div class="school-emblem"><img src="https://lh3.googleusercontent.com/d/1_e8gTbXUt_priQkBn2AmipdHyteNeIKX" alt="Durmstrang" style="width: 150px; height: 180px; object-fit: contain;" onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+       </div>
+       <h3 class="school-name">Durmstrang</h3>
+       <p class="school-location">Norte da Europa</p>
+      </div>
+     </div>
+     <div id="schoolDetails" class="school-details" style="display: none;">
+      <div class="detail-emblem" id="detailEmblem"></div>
+      <div class="detail-content">
+       <h2 id="detailTitle" class="detail-title"></h2>
+       <p id="detailDescription" class="detail-description"></p><button class="continue-btn" id="confirmSchool">Confirmar Escola</button> <button class="back-btn" id="backToSchools">Voltar</button>
+      </div>
+     </div>
+     <div id="housesSelection" class="houses-selection" style="display: none;">
+      <h2 class="houses-title">Escolha Sua Casa de Hogwarts</h2>
+      <div class="houses-grid">
+       <div class="house-card" data-house="gryffindor">
+        <div class="house-emblem"><img src="https://lh3.googleusercontent.com/d/1L3vJRV6YifZCO4c65SSif6XYadfhutj6" alt="Grifinória" style="width: 120px; height: 144px; object-fit: contain;" onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+        </div>
+        <h3 class="house-name">Grifinória</h3>
+       </div>
+       <div class="house-card" data-house="hufflepuff">
+        <div class="house-emblem"><img src="https://lh3.googleusercontent.com/d/1i865Zwj00NRTn1WWiI2q_CX_GWkshVrS" alt="Lufa-Lufa" style="width: 120px; height: 144px; object-fit: contain;" onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+        </div>
+        <h3 class="house-name">Lufa-Lufa</h3>
+       </div>
+       <div class="house-card" data-house="ravenclaw">
+        <div class="house-emblem"><img src="https://lh3.googleusercontent.com/d/1bY-Fy8SgA7-C5GZ5e8Re7Fu1Pggh9kzk" alt="Corvinal" style="width: 120px; height: 144px; object-fit: contain;" onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+        </div>
+        <h3 class="house-name">Corvinal</h3>
+       </div>
+       <div class="house-card" data-house="slytherin">
+        <div class="house-emblem"><img src="https://lh3.googleusercontent.com/d/1CJ1FeukQ9ockRf1KV12NMtnQ4Zq1WCRA" alt="Sonserina" style="width: 120px; height: 144px; object-fit: contain;" onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+        </div>
+        <h3 class="house-name">Sonserina</h3>
+       </div>
+      </div>
+     </div>
+     <div id="houseDetails" class="school-details" style="display: none;">
+      <div class="detail-emblem" id="houseDetailEmblem"></div>
+      <div class="detail-content">
+       <h2 id="houseDetailTitle" class="detail-title"></h2>
+       <p id="houseDetailDescription" class="detail-description"></p><button class="continue-btn" id="confirmHouse">Confirmar Casa</button> <button class="back-btn" id="backToHouses">Voltar</button>
+      </div>
+     </div>
+     <div class="footer-disclaimer">
+      *Conteúdo de fã criado para fins culturais e de entretenimento. Harry Potter é marca da Warner Bros. Entertainment. Este jogo não é oficial.
+     </div>
+    </div><!-- Tela do Cálice de Fogo -->
+    <div class="goblet-screen" id="gobletScreen">
+     <div class="header">
+      <h1 class="tournament-title">Inscrição no Cálice de Fogo</h1>
+     </div>
+     <div class="goblet-scene">
+      <p class="goblet-instruction">Para que o cálice o reconheça, diga quem você é.</p>
+      <div class="name-input-container"><input type="text" id="nameInput" class="name-input" placeholder="Digite seu nome completo" maxlength="50">
+      </div>
+      <div class="goblet-display" id="gobletDisplay"><img src="https://lh3.googleusercontent.com/d/1eiMVNf420vf2ANp_oiiEsbkGCCrbQGg5" alt="Cálice de Fogo" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">
+       <div id="particlesContainer"></div>
+      </div><button class="submit-name-btn" id="submitNameBtn">Lançar meu nome ao Cálice de Fogo</button>
+     </div>
+     <div class="footer-disclaimer">
+      *Conteúdo de fã criado para fins culturais e de entretenimento. Harry Potter é marca da Warner Bros. Entertainment. Este jogo não é oficial.
+     </div>
+    </div><!-- Tela da Roleta -->
+    <div class="wheel-screen" id="wheelScreen">
+     <div class="header">
+      <h1 class="tournament-title">Roleta do Destino</h1>
+     </div>
+     <div class="wheel-container">
+      <h3 class="wheel-title">Gire para descobrir seu desafio!</h3>
+      <div class="wheel-wrapper">
+       <div class="wheel-pointer"></div>
+       <svg class="wheel-svg" id="wheelSvg" viewbox="0 0 400 400"><defs>
+         <filter id="shadow">
+          <fedropshadow dx="0" dy="5" stddeviation="5" flood-opacity="0.5" />
+         </filter>
+        </defs> <!-- Seção 1: Torneio Tribruxo (Verde) --> <path d="M 200 200 L 200 50 A 150 150 0 0 1 306.07 93.93 Z" fill="#28a745" stroke="#fff" stroke-width="3" filter="url(#shadow)" /> <text x="240" y="110" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle" transform="rotate(22.5 240 110)">
+         ✓ Torneio
+        </text> <!-- Seção 2: Não Participar (Vermelho) --> <path d="M 200 200 L 306.07 93.93 A 150 150 0 0 1 350 200 Z" fill="#dc3545" stroke="#fff" stroke-width="3" filter="url(#shadow)" /> <text x="290" y="160" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle" transform="rotate(67.5 290 160)">
+         ✗ Não
+        </text> <!-- Seção 3: Torneio Tribruxo (Verde) --> <path d="M 200 200 L 350 200 A 150 150 0 0 1 306.07 306.07 Z" fill="#28a745" stroke="#fff" stroke-width="3" filter="url(#shadow)" /> <text x="290" y="240" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle" transform="rotate(112.5 290 240)">
+         ✓ Torneio
+        </text> <!-- Seção 4: Não Participar (Vermelho) --> <path d="M 200 200 L 306.07 306.07 A 150 150 0 0 1 200 350 Z" fill="#dc3545" stroke="#fff" stroke-width="3" filter="url(#shadow)" /> <text x="240" y="290" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle" transform="rotate(157.5 240 290)">
+         ✗ Não
+        </text> <!-- Seção 5: Torneio Tribruxo (Verde) --> <path d="M 200 200 L 200 350 A 150 150 0 0 1 93.93 306.07 Z" fill="#28a745" stroke="#fff" stroke-width="3" filter="url(#shadow)" /> <text x="160" y="290" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle" transform="rotate(202.5 160 290)">
+         ✓ Torneio
+        </text> <!-- Seção 6: Não Participar (Vermelho) --> <path d="M 200 200 L 93.93 306.07 A 150 150 0 0 1 50 200 Z" fill="#dc3545" stroke="#fff" stroke-width="3" filter="url(#shadow)" /> <text x="110" y="240" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle" transform="rotate(247.5 110 240)">
+         ✗ Não
+        </text> <!-- Seção 7: Torneio Tribruxo (Verde) --> <path d="M 200 200 L 50 200 A 150 150 0 0 1 93.93 93.93 Z" fill="#28a745" stroke="#fff" stroke-width="3" filter="url(#shadow)" /> <text x="110" y="160" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle" transform="rotate(292.5 110 160)">
+         ✓ Torneio
+        </text> <!-- Seção 8: Não Participar (Vermelho) --> <path d="M 200 200 L 93.93 93.93 A 150 150 0 0 1 200 50 Z" fill="#dc3545" stroke="#fff" stroke-width="3" filter="url(#shadow)" /> <text x="160" y="110" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle" transform="rotate(337.5 160 110)">
+         ✗ Não
+        </text> <!-- Centro da roleta --> <circle cx="200" cy="200" r="30" fill="#d4af37" stroke="#fff" stroke-width="3" /> <text x="200" y="210" fill="#000" font-size="24" font-weight="bold" text-anchor="middle">
+         🔥
+        </text>
+       </svg>
+      </div><button class="spin-button" id="spinButton">Girar Roleta</button>
+     </div>
+     <div class="footer-disclaimer">
+      *Conteúdo de fã criado para fins culturais e de entretenimento. Harry Potter é marca da Warner Bros. Entertainment. Este jogo não é oficial.
+     </div>
+    </div><!-- Tela do Quiz -->
+    <div class="quiz-screen" id="quizScreen">
+     <div class="progress-section">
+      <div class="progress-bar">
+       <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="question-info">
+       <div class="question-number" id="questionNumber"></div>
+       <div class="timer" id="timer">
+        ⏰ <span id="timeLeft">15</span>s
+       </div>
+      </div>
+     </div>
+     <div class="question-text" id="questionText"></div>
+     <div class="answers" id="answersContainer"></div>
+     <div class="footer-disclaimer">
+      *Conteúdo de fã criado para fins culturais e de entretenimento. Harry Potter é marca da Warner Bros. Entertainment. Este jogo não é oficial.
+     </div>
+    </div><!-- Tela de Charadas -->
+    <div class="riddle-screen" id="riddleScreen">
+     <div class="header">
+      <h1 class="tournament-title">🧩 Desafio das Charadas Mágicas</h1>
+      <p class="tournament-subtitle">Desvende os mistérios do Cálice de Fogo</p>
+     </div>
+     <div class="progress-section">
+      <div class="progress-bar">
+       <div class="progress-fill" id="riddleProgressFill"></div>
+      </div>
+      <div class="question-info">
+       <div class="question-number" id="riddleQuestionNumber"></div>
+       <div class="timer" id="riddleTimer">
+        ⏰ <span id="riddleTimeLeft">20</span>s
+       </div>
+      </div>
+     </div>
+     <div class="riddle-container" id="riddleContainer"><!-- Layout padrão para charadas 2, 3 e 4 -->
+      <div class="riddle-images-row" id="riddleImagesRow">
+       <div class="riddle-image-box" id="riddleImage1"></div>
+       <div class="riddle-plus">
+        +
+       </div>
+       <div class="riddle-image-box" id="riddleImage2"></div>
+      </div><!-- Layout especial para charada 1 (estilo apresentador) -->
+      <div class="riddle-presenter-layout" id="riddlePresenterLayout" style="display: none;">
+       <div class="riddle-presenter-content">
+        <div class="riddle-presenter-speech">
+         <div class="speech-bubble">
+          <div id="riddleSpeechText" class="presenter-quote"></div>
+         </div>
+        </div>
+        <div class="riddle-presenter-image" id="riddlePresenterImage"></div>
+       </div>
+      </div>
+      <div class="riddle-text" id="riddleText"></div><input type="text" id="riddleAnswerInput" class="riddle-answer-input" placeholder="Digite sua resposta aqui..." maxlength="50"> <button class="riddle-submit-btn" id="riddleSubmitBtn">Enviar Resposta</button>
+      <div class="riddle-feedback" id="riddleFeedback"></div>
+     </div>
+     <div class="footer-disclaimer">
+      *Conteúdo de fã criado para fins culturais e de entretenimento. Harry Potter é marca da Warner Bros. Entertainment. Este jogo não é oficial.
+     </div>
+    </div><!-- Tela de Resultados -->
+    <div class="result-screen" id="resultScreen">
+     <div class="result-container" id="resultContainer"></div>
+     <div class="footer-disclaimer">
+      *Conteúdo de fã criado para fins culturais e de entretenimento. Harry Potter é marca da Warner Bros. Entertainment. Este jogo não é oficial.
+     </div>
+    </div>
+   </div>
+  </div><!-- Modal de Desafio -->
+  <div class="challenge-modal" id="challengeModal">
+   <div class="challenge-content" id="challengeContent"></div>
+  </div>
+  <script>
+    const defaultConfig = {
+      tournament_title: "Torneio Tribruxo",
+      tournament_subtitle: "Edição Aniversário de 20 Anos",
+      riddle1_image1: "",
+      riddle1_image2: "",
+      riddle2_image1: "",
+      riddle2_image2: "",
+      riddle3_image1: "",
+      riddle3_image2: "",
+      riddle4_image1: "",
+      riddle4_image2: ""
+    };
+
+    // Música Hedwig's Theme (simulada com Web Audio API)
+    let audioContext = null;
+    let musicPlaying = false;
+
+    function initAudio() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playHedwigsTheme() {
+      if (musicPlaying) return;
+      
+      initAudio();
+      musicPlaying = true;
+      
+      // Melodia simplificada de Hedwig's Theme
+      const melody = [
+        {freq: 493.88, duration: 0.3}, // B4
+        {freq: 659.25, duration: 0.6}, // E5
+        {freq: 622.25, duration: 0.2}, // D#5
+        {freq: 587.33, duration: 0.4}, // D5
+        {freq: 783.99, duration: 0.8}, // G5
+        {freq: 659.25, duration: 1.2}, // E5
+        {freq: 830.61, duration: 0.8}, // G#5
+        {freq: 987.77, duration: 1.6}, // B5
+      ];
+
+      let time = audioContext.currentTime;
+      
+      melody.forEach(note => {
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        oscillator.type = 'triangle';
+        oscillator.frequency.setValueAtTime(note.freq, time);
+        
+        gainNode.gain.setValueAtTime(0, time);
+        gainNode.gain.linearRampToValueAtTime(0.1, time + 0.05);
+        gainNode.gain.linearRampToValueAtTime(0.08, time + note.duration - 0.05);
+        gainNode.gain.linearRampToValueAtTime(0, time + note.duration);
+        
+        oscillator.start(time);
+        oscillator.stop(time + note.duration);
+        
+        time += note.duration;
+      });
+
+      // Repetir a música
+      setTimeout(() => {
+        musicPlaying = false;
+        if (document.getElementById('musicControl').textContent === '🎵') {
+          playHedwigsTheme();
+        }
+      }, time * 1000 + 2000);
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+      if (audioContext) {
+        audioContext.close();
+        audioContext = null;
+      }
+    }
+
+    document.getElementById('musicControl').addEventListener('click', function() {
+      if (this.textContent === '🎵') {
+        this.textContent = '🔇';
+        stopMusic();
+      } else {
+        this.textContent = '🎵';
+        playHedwigsTheme();
+      }
+    });
+
+    // Iniciar música automaticamente
+    setTimeout(() => {
+      playHedwigsTheme();
+    }, 500);
+
+    // Perguntas do quiz
+    const tournamentQuestions = [
+      {
+        question: "Qual dragão Harry Potter enfrentou na primeira tarefa do Torneio Tribruxo?",
+        answers: ["Dente-de-Víbora Peruano", "Rabo-Córneo Húngaro", "Focinho-Curto Sueco", "Bola-de-Fogo Chinês"],
+        correct: 1
+      },
+      {
+        question: "O que os campeões precisavam recuperar dos dragões na primeira tarefa?",
+        answers: ["Escama dourada", "Pena dourada", "Ovo dourado", "Moeda dourada"],
+        correct: 2
+      },
+      {
+        question: "Onde aconteceu a segunda tarefa do Torneio Tribruxo?",
+        answers: ["Lago Negro", "Floresta Proibida", "Grande Salão", "Campo de Quadribol"],
+        correct: 0
+      },
+      {
+        question: "O que Harry usou para respirar debaixo d'água na segunda tarefa?",
+        answers: ["Feitiço da Cabeça de Bolha", "Poção Branquial", "Brânquias Artificiais", "Guelricho"],
+        correct: 3
+      },
+      {
+        question: "Quem Harry salvou no fundo do Lago Negro?",
+        answers: ["Hermione Granger", "Ron Weasley", "Ginny Weasley", "Cho Chang"],
+        correct: 1
+      },
+      {
+        question: "Quem realmente era o Professor Moody durante todo o ano letivo?",
+        answers: ["Peter Pettigrew", "Bellatrix Lestrange", "Bartô Crouch Jr.", "Lucius Malfoy"],
+        correct: 2
+      }
+    ];
+
+    const defaultRiddleQuestions = [
+      {
+        image1: `<svg viewBox="0 0 400 200" width="360" height="180">
+          <defs>
+            <linearGradient id="balloonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#f0f0f0;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <!-- Balão de fala maior -->
+          <ellipse cx="200" cy="100" rx="180" ry="85" fill="url(#balloonGrad)" stroke="#333" stroke-width="3"/>
+          <!-- Pontinha do balão -->
+          <path d="M 80 150 L 60 180 L 100 160 Z" fill="url(#balloonGrad)" stroke="#333" stroke-width="3"/>
+          <!-- Texto dentro do balão -->
+          <text x="200" y="55" font-size="11" fill="#333" text-anchor="middle" font-weight="bold">
+            Um círculo de luz brilhante
+          </text>
+          <text x="200" y="70" font-size="11" fill="#333" text-anchor="middle" font-weight="bold">
+            no chão se desenhou
+          </text>
+          <text x="200" y="85" font-size="11" fill="#333" text-anchor="middle" font-weight="bold">
+            e quem se achou esperto,
+          </text>
+          <text x="200" y="100" font-size="11" fill="#333" text-anchor="middle" font-weight="bold">
+            logo se queimou.
+          </text>
+          <text x="200" y="115" font-size="11" fill="#333" text-anchor="middle" font-weight="bold">
+            Não é força, nem truque,
+          </text>
+          <text x="200" y="130" font-size="11" fill="#333" text-anchor="middle" font-weight="bold">
+            nem magia apurada.
+          </text>
+          <text x="200" y="145" font-size="11" fill="#333" text-anchor="middle" font-weight="bold">
+            Mas saber quando é hora...
+          </text>
+        </svg>`,
+        image2: `<img src="https://lh3.googleusercontent.com/d/1pkqhmknhRB9xIXuSVoiVS1g3o1-3RZcM" 
+                     alt="Viktor Krum" 
+                     style="width: 100%; height: 100%; object-fit: contain;"
+                     onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">`,
+        question: "💡 Dica (-10 pontos): Pois o poder que se deseja com tanta vontade, só vem para quem carrega a verdadeira maturidade.",
+        correctAnswer: "maior de idade"
+      },
+      {
+        image1: `<svg viewBox="0 0 200 200" width="180" height="180">
+          <defs>
+            <linearGradient id="waterGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#1e3a5f;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#2c5f8d;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#0f1e2e;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <rect x="15" y="55" width="170" height="120" fill="url(#waterGrad1)" stroke="#000" stroke-width="3" rx="8"/>
+          <ellipse cx="100" cy="55" rx="85" ry="15" fill="#2c5f8d" stroke="#000" stroke-width="3"/>
+          <path d="M 30 85 Q 45 81 60 85 T 90 85" stroke="#4a7ba7" stroke-width="2" fill="none" opacity="0.6">
+            <animate attributeName="d" values="M 30 85 Q 45 81 60 85 T 90 85;M 30 85 Q 45 89 60 85 T 90 85;M 30 85 Q 45 81 60 85 T 90 85" dur="3s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 110 100 Q 125 96 140 100 T 170 100" stroke="#4a7ba7" stroke-width="2" fill="none" opacity="0.6">
+            <animate attributeName="d" values="M 110 100 Q 125 96 140 100 T 170 100;M 110 100 Q 125 104 140 100 T 170 100;M 110 100 Q 125 96 140 100 T 170 100" dur="3.5s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 100 135 Q 93 143 90 152 Q 93 147 96 155 Q 100 150 104 155 Q 107 147 110 152 Q 107 143 100 135" fill="#7cb342" stroke="#558b2f" stroke-width="2" opacity="0.6"/>
+        </svg>`,
+        image2: `<svg viewBox="0 0 200 200" width="180" height="180">
+          <defs>
+            <linearGradient id="plantGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" style="stop-color:#2d5016;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#4a7c2c;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#6ba83e;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <rect x="70" y="140" width="60" height="40" fill="#8B4513" stroke="#654321" stroke-width="2" rx="5"/>
+          <path d="M 100 140 Q 85 120 80 90 Q 75 60 70 40" stroke="url(#plantGrad)" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M 100 140 Q 100 110 100 80 Q 100 50 100 30" stroke="url(#plantGrad)" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M 100 140 Q 115 120 120 90 Q 125 60 130 40" stroke="url(#plantGrad)" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <ellipse cx="70" cy="35" rx="18" ry="25" fill="#6ba83e" stroke="#4a7c2c" stroke-width="2"/>
+          <ellipse cx="100" cy="25" rx="20" ry="28" fill="#6ba83e" stroke="#4a7c2c" stroke-width="2"/>
+          <ellipse cx="130" cy="35" rx="18" ry="25" fill="#6ba83e" stroke="#4a7c2c" stroke-width="2"/>
+          <ellipse cx="85" cy="60" rx="15" ry="20" fill="#6ba83e" stroke="#4a7c2c" stroke-width="2"/>
+          <ellipse cx="115" cy="60" rx="15" ry="20" fill="#6ba83e" stroke="#4a7c2c" stroke-width="2"/>
+        </svg>`,
+        question: "Que planta mágica Harry usou para respirar durante a segunda tarefa?",
+        correctAnswer: "guelricho"
+      },
+      {
+        image1: `<svg viewBox="0 0 200 200" width="180" height="180">
+          <circle cx="100" cy="100" r="80" fill="#1a1a1a" stroke="#333" stroke-width="3"/>
+          <circle cx="100" cy="100" r="65" fill="none" stroke="#444" stroke-width="2"/>
+          <circle cx="100" cy="100" r="50" fill="none" stroke="#555" stroke-width="2"/>
+          <circle cx="100" cy="100" r="35" fill="none" stroke="#666" stroke-width="2"/>
+          <path d="M 100 20 L 100 40" stroke="#888" stroke-width="3"/>
+          <path d="M 100 160 L 100 180" stroke="#888" stroke-width="3"/>
+          <path d="M 20 100 L 40 100" stroke="#888" stroke-width="3"/>
+          <path d="M 160 100 L 180 100" stroke="#888" stroke-width="3"/>
+          <path d="M 38 38 L 52 52" stroke="#888" stroke-width="2"/>
+          <path d="M 148 148 L 162 162" stroke="#888" stroke-width="2"/>
+          <path d="M 162 38 L 148 52" stroke="#888" stroke-width="2"/>
+          <path d="M 52 148 L 38 162" stroke="#888" stroke-width="2"/>
+          <circle cx="100" cy="100" r="15" fill="#FFD700" stroke="#B8860B" stroke-width="2">
+            <animate attributeName="r" values="15;18;15" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <path d="M 100 85 L 95 100 L 100 95 L 105 100 Z" fill="#FFD700" stroke="#B8860B" stroke-width="1">
+            <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="8s" repeatCount="indefinite"/>
+          </path>
+        </svg>`,
+        image2: `<svg viewBox="0 0 200 200" width="180" height="180">
+          <defs>
+            <linearGradient id="hedgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#1a3d1a;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#2d5a2d;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#1a3d1a;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <rect x="20" y="30" width="30" height="140" fill="url(#hedgeGrad)" stroke="#0d260d" stroke-width="2"/>
+          <rect x="60" y="30" width="30" height="140" fill="url(#hedgeGrad)" stroke="#0d260d" stroke-width="2"/>
+          <rect x="100" y="30" width="30" height="140" fill="url(#hedgeGrad)" stroke="#0d260d" stroke-width="2"/>
+          <rect x="140" y="30" width="30" height="140" fill="url(#hedgeGrad)" stroke="#0d260d" stroke-width="2"/>
+          <rect x="20" y="30" width="150" height="30" fill="url(#hedgeGrad)" stroke="#0d260d" stroke-width="2"/>
+          <rect x="20" y="80" width="150" height="30" fill="url(#hedgeGrad)" stroke="#0d260d" stroke-width="2"/>
+          <rect x="20" y="130" width="150" height="30" fill="url(#hedgeGrad)" stroke="#0d260d" stroke-width="2"/>
+          <circle cx="35" cy="45" r="3" fill="#4a7c2c"/>
+          <circle cx="75" cy="55" r="3" fill="#4a7c2c"/>
+          <circle cx="115" cy="48" r="3" fill="#4a7c2c"/>
+          <circle cx="155" cy="52" r="3" fill="#4a7c2c"/>
+          <circle cx="45" cy="95" r="3" fill="#4a7c2c"/>
+          <circle cx="85" cy="105" r="3" fill="#4a7c2c"/>
+          <circle cx="125" cy="98" r="3" fill="#4a7c2c"/>
+          <circle cx="165" cy="102" r="3" fill="#4a7c2c"/>
+        </svg>`,
+        question: "Qual foi a terceira e última tarefa do Torneio Tribruxo?",
+        correctAnswer: "labirinto"
+      },
+      {
+        image1: `<svg viewBox="0 0 200 200" width="180" height="180">
+          <defs>
+            <radialGradient id="cupGrad" cx="50%" cy="30%" r="70%">
+              <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#FFA500;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#DAA520;stop-opacity:1" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="100" cy="175" rx="35" ry="8" fill="#B8860B" stroke="#8B6914" stroke-width="2"/>
+          <rect x="95" y="130" width="10" height="45" fill="url(#cupGrad)" stroke="#B8860B" stroke-width="2"/>
+          <path d="M 60 130 Q 60 90 65 70 Q 70 50 80 40 Q 90 30 100 30 Q 110 30 120 40 Q 130 50 135 70 Q 140 90 140 130 Z" fill="url(#cupGrad)" stroke="#B8860B" stroke-width="3"/>
+          <ellipse cx="100" cy="130" rx="40" ry="5" fill="#B8860B" stroke="#8B6914" stroke-width="2"/>
+          <path d="M 75 80 L 85 70 L 80 75 L 88 72" fill="#B8860B" stroke="#8B6914" stroke-width="1"/>
+          <path d="M 125 80 L 115 70 L 120 75 L 112 72" fill="#B8860B" stroke="#8B6914" stroke-width="1"/>
+          <circle cx="100" cy="80" r="25" fill="none" stroke="#FFD700" stroke-width="2" opacity="0.5">
+            <animate attributeName="r" values="25;30;25" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.5;0.8;0.5" dur="2s" repeatCount="indefinite"/>
+          </circle>
+        </svg>`,
+        image2: `<svg viewBox="0 0 200 200" width="180" height="180">
+          <defs>
+            <linearGradient id="portkeyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#A0522D;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#654321;stop-opacity:1" />
+            </linearGradient>
+            <radialGradient id="magicGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" style="stop-color:#4169E1;stop-opacity:0.8" />
+              <stop offset="100%" style="stop-color:#4169E1;stop-opacity:0" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="100" cy="150" rx="60" ry="15" fill="#654321" opacity="0.3"/>
+          <path d="M 70 140 Q 65 120 68 100 Q 72 80 78 65 Q 85 50 95 45" stroke="url(#portkeyGrad)" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M 95 45 Q 105 42 115 45" stroke="url(#portkeyGrad)" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M 115 45 Q 125 50 132 65 Q 138 80 142 100 Q 145 120 140 140" stroke="url(#portkeyGrad)" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="70" fill="url(#magicGlow)">
+            <animate attributeName="r" values="70;85;70" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <path d="M 85 75 L 90 85 L 95 75 L 100 85 L 105 75 L 110 85 L 115 75" stroke="#4169E1" stroke-width="2" fill="none" opacity="0.7">
+            <animate attributeName="opacity" values="0.7;1;0.7" dur="1.5s" repeatCount="indefinite"/>
+          </path>
+        </svg>`,
+        question: "O que a Taça Tribruxo realmente era?",
+        correctAnswer: "chave de portal"
+      }
+    ];
+
+    let riddleQuestions = [...defaultRiddleQuestions];
+
+    let currentQuestion = 0;
+    let correctAnswers = 0;
+    let answered = false;
+    let timer = null;
+    let timeLeft = 15;
+    let wheelRotation = 0;
+    let isSpinning = false;
+    
+    let currentRiddle = 0;
+    let riddleCorrectAnswers = 0;
+    let riddleAnswered = false;
+    let riddleTimer = null;
+    let riddleTimeLeft = 20;
+
+    // Dados das escolas e casas
+    const schoolsData = {
+      hogwarts: {
+        name: 'Hogwarts',
+        description: 'A mais prestigiada escola de magia e bruxaria da Grã-Bretanha, fundada há mais de mil anos pelos quatro maiores bruxos da época. Hogwarts é conhecida por sua excelência acadêmica, tradições centenárias e por formar alguns dos maiores bruxos da história. Localizada nas Terras Altas da Escócia, o castelo é protegido por inúmeros feitiços e encantamentos.',
+        emblem: `<svg viewBox="0 0 200 240" width="180" height="216">
+          <rect x="50" y="20" width="100" height="120" fill="#740001" stroke="#d4af37" stroke-width="3"/>
+          <polygon points="100,10 40,40 160,40" fill="#d4af37" stroke="#8B4513" stroke-width="2"/>
+          <text x="100" y="70" font-size="24" fill="#d4af37" text-anchor="middle" font-weight="bold">H</text>
+          <circle cx="70" cy="100" r="15" fill="#740001" stroke="#d4af37" stroke-width="2"/>
+          <circle cx="130" cy="100" r="15" fill="#FFC500" stroke="#8B4513" stroke-width="2"/>
+          <circle cx="70" cy="130" r="15" fill="#1A472A" stroke="#d4af37" stroke-width="2"/>
+          <circle cx="130" cy="130" r="15" fill="#0E1A40" stroke="#d4af37" stroke-width="2"/>
+          <rect x="85" y="140" width="30" height="40" fill="#8B4513" stroke="#654321" stroke-width="2"/>
+        </svg>`
+      },
+      beauxbatons: {
+        name: 'Beauxbatons',
+        description: 'A Academia de Magia Beauxbatons é uma das escolas de magia mais refinadas da Europa, localizada nos Pireneus, na França. Conhecida por sua elegância, sofisticação e ênfase nas artes mágicas, a escola valoriza a beleza, a graça e a perfeição em todas as formas de magia. Seus alunos são treinados não apenas em feitiços, mas também em etiqueta e diplomacia mágica.',
+        emblem: `<svg viewBox="0 0 200 240" width="180" height="216">
+          <rect x="50" y="40" width="100" height="100" fill="#87CEEB" stroke="#d4af37" stroke-width="3" rx="10"/>
+          <polygon points="100,20 70,50 130,50" fill="#d4af37" stroke="#4169E1" stroke-width="2"/>
+          <circle cx="100" cy="90" r="25" fill="#fff" stroke="#4169E1" stroke-width="3"/>
+          <path d="M 85 90 Q 100 70 115 90" fill="none" stroke="#4169E1" stroke-width="3"/>
+          <path d="M 85 95 Q 100 110 115 95" fill="none" stroke="#4169E1" stroke-width="3"/>
+          <rect x="95" y="140" width="10" height="30" fill="#d4af37" stroke="#4169E1" stroke-width="2"/>
+          <polygon points="100,170 80,190 120,190" fill="#4169E1" stroke="#d4af37" stroke-width="2"/>
+        </svg>`
+      },
+      durmstrang: {
+        name: 'Durmstrang',
+        description: 'O Instituto Durmstrang é uma escola de magia localizada no norte da Europa, conhecida por sua abordagem rigorosa e sem concessões ao ensino das artes das trevas. A escola aceita apenas estudantes com linhagem mágica comprovada e é famosa por produzir bruxos poderosos e determinados. Durmstrang valoriza a força, a disciplina e o domínio das magias mais complexas e perigosas.',
+        emblem: `<svg viewBox="0 0 200 240" width="180" height="216">
+          <rect x="50" y="40" width="100" height="100" fill="#2C1810" stroke="#8B0000" stroke-width="3"/>
+          <polygon points="100,20 60,50 140,50" fill="#8B0000" stroke="#000" stroke-width="2"/>
+          <circle cx="100" cy="90" r="30" fill="#8B0000" stroke="#000" stroke-width="3"/>
+          <path d="M 100 60 L 100 120 M 70 90 L 130 90" stroke="#000" stroke-width="4"/>
+          <circle cx="100" cy="90" r="10" fill="#000"/>
+          <rect x="85" y="140" width="30" height="35" fill="#000" stroke="#8B0000" stroke-width="2"/>
+        </svg>`
+      }
+    };
+
+    const housesData = {
+      gryffindor: {
+        name: 'Grifinória',
+        description: 'Fundada por Godric Gryffindor, esta casa valoriza a coragem, a ousadia, a determinação e a cavalaria. Os grifinórios são conhecidos por sua bravura e disposição para defender o que é certo, mesmo diante do perigo. Suas cores são vermelho e dourado, e seu animal símbolo é o leão. Bruxos famosos: Harry Potter, Hermione Granger, Alvo Dumbledore.',
+        emblem: `<svg viewBox="0 0 150 180" width="150" height="180">
+          <rect x="25" y="30" width="100" height="120" fill="#740001" stroke="#d4af37" stroke-width="3" rx="5"/>
+          <polygon points="75,20 40,40 110,40" fill="#d4af37" stroke="#740001" stroke-width="2"/>
+          <path d="M 75 60 Q 85 70 85 85 Q 85 95 75 100 Q 65 95 65 85 Q 65 70 75 60" fill="#d4af37"/>
+          <circle cx="70" cy="75" r="3" fill="#740001"/>
+          <circle cx="80" cy="75" r="3" fill="#740001"/>
+          <path d="M 60 100 Q 75 110 90 100" fill="none" stroke="#d4af37" stroke-width="2"/>
+          <text x="75" y="135" font-size="16" fill="#d4af37" text-anchor="middle" font-weight="bold">G</text>
+        </svg>`
+      },
+      hufflepuff: {
+        name: 'Lufa-Lufa',
+        description: 'Fundada por Helga Hufflepuff, esta casa preza a lealdade, a paciência, o trabalho árduo e a justiça. Os lufa-lufanos são conhecidos por sua dedicação, honestidade e espírito de equipe. Suas cores são amarelo e preto, e seu animal símbolo é o texugo. Esta casa valoriza todos os alunos igualmente e acredita que o esforço constante leva à grandeza.',
+        emblem: `<svg viewBox="0 0 150 180" width="150" height="180">
+          <rect x="25" y="30" width="100" height="120" fill="#FFC500" stroke="#000" stroke-width="3" rx="5"/>
+          <polygon points="75,20 40,40 110,40" fill="#000" stroke="#FFC500" stroke-width="2"/>
+          <ellipse cx="75" cy="80" rx="20" ry="25" fill="#000"/>
+          <ellipse cx="65" cy="75" rx="8" ry="10" fill="#000"/>
+          <ellipse cx="85" cy="75" rx="8" ry="10" fill="#000"/>
+          <path d="M 60 100 Q 75 115 90 100" fill="none" stroke="#000" stroke-width="3"/>
+          <text x="75" y="135" font-size="16" fill="#000" text-anchor="middle" font-weight="bold">H</text>
+        </svg>`
+      },
+      ravenclaw: {
+        name: 'Corvinal',
+        description: 'Fundada por Rowena Ravenclaw, esta casa valoriza a inteligência, o conhecimento, a sabedoria e a criatividade. Os corvinais são conhecidos por sua sede de aprendizado e pensamento original. Suas cores são azul e bronze, e seu animal símbolo é a águia. Esta casa atrai mentes brilhantes que buscam compreender os mistérios da magia através do estudo e da razão.',
+        emblem: `<svg viewBox="0 0 150 180" width="150" height="180">
+          <rect x="25" y="30" width="100" height="120" fill="#0E1A40" stroke="#946B2D" stroke-width="3" rx="5"/>
+          <polygon points="75,20 40,40 110,40" fill="#946B2D" stroke="#0E1A40" stroke-width="2"/>
+          <path d="M 75 55 L 65 70 L 75 75 L 85 70 Z" fill="#946B2D"/>
+          <ellipse cx="75" cy="85" rx="18" ry="22" fill="#946B2D"/>
+          <circle cx="70" cy="82" r="3" fill="#0E1A40"/>
+          <circle cx="80" cy="82" r="3" fill="#0E1A40"/>
+          <path d="M 60 95 Q 65 100 70 98 M 80 98 Q 85 100 90 95" stroke="#0E1A40" stroke-width="2" fill="none"/>
+          <text x="75" y="135" font-size="16" fill="#946B2D" text-anchor="middle" font-weight="bold">R</text>
+        </svg>`
+      },
+      slytherin: {
+        name: 'Sonserina',
+        description: 'Fundada por Salazar Slytherin, esta casa valoriza a ambição, a astúcia, a liderança e a engenhosidade. Os sonserinos são conhecidos por sua determinação em alcançar seus objetivos e sua habilidade em usar todos os recursos disponíveis. Suas cores são verde e prata, e seu animal símbolo é a serpente. Bruxos famosos: Merlin, Severo Snape.',
+        emblem: `<svg viewBox="0 0 150 180" width="150" height="180">
+          <rect x="25" y="30" width="100" height="120" fill="#1A472A" stroke="#aaaaaa" stroke-width="3" rx="5"/>
+          <polygon points="75,20 40,40 110,40" fill="#aaaaaa" stroke="#1A472A" stroke-width="2"/>
+          <path d="M 55 70 Q 60 60 75 65 Q 90 60 95 70 Q 90 75 85 80 Q 80 90 75 95 Q 70 90 65 80 Q 60 75 55 70" fill="#aaaaaa"/>
+          <circle cx="68" cy="72" r="3" fill="#1A472A"/>
+          <circle cx="82" cy="72" r="3" fill="#1A472A"/>
+          <path d="M 65 85 Q 75 88 85 85" fill="none" stroke="#1A472A" stroke-width="2"/>
+          <text x="75" y="135" font-size="16" fill="#aaaaaa" text-anchor="middle" font-weight="bold">S</text>
+        </svg>`
+      }
+    };
+
+    let selectedSchool = null;
+    let selectedHouse = null;
+
+    // Navegação entre telas
+    document.getElementById('continueToSchools').addEventListener('click', () => {
+      playClickSound();
+      showScreen('schoolsScreen');
+    });
+
+    // Seleção de escolas
+    document.querySelectorAll('.school-card').forEach(card => {
+      card.addEventListener('click', function() {
+        playClickSound();
+        const school = this.dataset.school;
+        selectedSchool = school;
+        showSchoolDetails(school);
+      });
+    });
+
+    function showSchoolDetails(school) {
+      const data = schoolsData[school];
+      const schoolsSelection = document.getElementById('schoolsSelection');
+      const schoolDetails = document.getElementById('schoolDetails');
+      const detailEmblem = document.getElementById('detailEmblem');
+      const detailTitle = document.getElementById('detailTitle');
+      const detailDescription = document.getElementById('detailDescription');
+
+      schoolsSelection.style.display = 'none';
+      schoolDetails.style.display = 'flex';
+
+      // Usar imagens para todas as escolas
+      if (school === 'beauxbatons') {
+        detailEmblem.innerHTML = `<img src="https://lh3.googleusercontent.com/d/1R2tt5xtNtzE5sKrawfr4aVNGSJv4KVDY" 
+                                       alt="Beauxbatons" 
+                                       style="width: 180px; height: 216px; object-fit: contain;"
+                                       onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">`;
+      } else if (school === 'durmstrang') {
+        detailEmblem.innerHTML = `<img src="https://lh3.googleusercontent.com/d/1_e8gTbXUt_priQkBn2AmipdHyteNeIKX" 
+                                       alt="Durmstrang" 
+                                       style="width: 180px; height: 216px; object-fit: contain;"
+                                       onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">`;
+      } else if (school === 'hogwarts') {
+        detailEmblem.innerHTML = `<img src="https://lh3.googleusercontent.com/d/1olI5GEgo-q_fh-2ZuRNhmiyMbIrokwiO" 
+                                       alt="Hogwarts" 
+                                       style="width: 180px; height: 216px; object-fit: contain;"
+                                       onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">`;
+      }
+      
+      detailTitle.textContent = data.name;
+      detailDescription.textContent = data.description;
+    }
+
+    document.getElementById('confirmSchool').addEventListener('click', () => {
+      playClickSound();
+      if (selectedSchool === 'hogwarts') {
+        showHousesSelection();
+      } else {
+        proceedToGoblet();
+        
+        setTimeout(() => {
+          const nameInput = document.getElementById('nameInput');
+          if (nameInput) {
+            nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => {
+              nameInput.focus();
+            }, 800);
+          }
+        }, 500);
+      }
+    });
+
+    document.getElementById('backToSchools').addEventListener('click', () => {
+      playClickSound();
+      document.getElementById('schoolsSelection').style.display = 'flex';
+      document.getElementById('schoolDetails').style.display = 'none';
+    });
+
+    function showHousesSelection() {
+      document.getElementById('schoolDetails').style.display = 'none';
+      document.getElementById('housesSelection').style.display = 'block';
+
+      document.querySelectorAll('.house-card').forEach(card => {
+        card.addEventListener('click', function() {
+          playClickSound();
+          const house = this.dataset.house;
+          selectedHouse = house;
+          showHouseDetails(house);
+        });
+      });
+    }
+
+    function showHouseDetails(house) {
+      const data = housesData[house];
+      const housesSelection = document.getElementById('housesSelection');
+      const houseDetails = document.getElementById('houseDetails');
+      const houseDetailEmblem = document.getElementById('houseDetailEmblem');
+      const houseDetailTitle = document.getElementById('houseDetailTitle');
+      const houseDetailDescription = document.getElementById('houseDetailDescription');
+
+      housesSelection.style.display = 'none';
+      houseDetails.style.display = 'flex';
+
+      // Mostrar a imagem da casa escolhida
+      const houseImages = {
+        gryffindor: 'https://lh3.googleusercontent.com/d/1L3vJRV6YifZCO4c65SSif6XYadfhutj6',
+        hufflepuff: 'https://lh3.googleusercontent.com/d/1i865Zwj00NRTn1WWiI2q_CX_GWkshVrS',
+        ravenclaw: 'https://lh3.googleusercontent.com/d/1bY-Fy8SgA7-C5GZ5e8Re7Fu1Pggh9kzk',
+        slytherin: 'https://lh3.googleusercontent.com/d/1CJ1FeukQ9ockRf1KV12NMtnQ4Zq1WCRA'
+      };
+
+      houseDetailEmblem.innerHTML = `<img src="${houseImages[house]}" 
+                                          alt="${data.name}" 
+                                          style="width: 180px; height: 216px; object-fit: contain;"
+                                          onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">`;
+      houseDetailTitle.textContent = data.name;
+      houseDetailDescription.textContent = data.description;
+    }
+
+    document.getElementById('confirmHouse').addEventListener('click', () => {
+      playClickSound();
+      proceedToGoblet();
+      
+      setTimeout(() => {
+        const nameInput = document.getElementById('nameInput');
+        if (nameInput) {
+          nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => {
+            nameInput.focus();
+          }, 800);
+        }
+      }, 500);
+    });
+
+    document.getElementById('backToHouses').addEventListener('click', () => {
+      playClickSound();
+      document.getElementById('housesSelection').style.display = 'block';
+      document.getElementById('houseDetails').style.display = 'none';
+    });
+
+    function proceedToGoblet() {
+      showScreen('gobletScreen');
+      createBlueParticles();
+    }
+
+    document.getElementById('spinButton').addEventListener('click', () => {
+      if (!isSpinning) {
+        playClickSound();
+        spinWheel();
+      }
+    });
+
+    function showScreen(screenId) {
+      document.querySelectorAll('.intro-screen, .schools-screen, .goblet-screen, .wheel-screen, .quiz-screen, .riddle-screen, .result-screen').forEach(s => {
+        s.classList.remove('active');
+      });
+      document.getElementById(screenId).classList.add('active');
+    }
+
+    // Sistema do Cálice de Fogo
+    let playerName = '';
+
+    document.getElementById('submitNameBtn').addEventListener('click', () => {
+      const nameInput = document.getElementById('nameInput');
+      playerName = nameInput.value.trim();
+      
+      if (playerName.length < 3) {
+        nameInput.style.borderColor = '#dc3545';
+        setTimeout(() => {
+          nameInput.style.borderColor = '#d4af37';
+        }, 1000);
+        return;
+      }
+      
+      playClickSound();
+      submitNameToGoblet(playerName);
+    });
+
+    function createBlueParticles() {
+      // Função desabilitada - sem animação de partículas
+    }
+
+    function submitNameToGoblet(name) {
+      const submitBtn = document.getElementById('submitNameBtn');
+      const nameInput = document.getElementById('nameInput');
+      
+      submitBtn.disabled = true;
+      nameInput.disabled = true;
+      
+      // Animação 1: Explosão de faíscas douradas
+      createMassiveGoldenExplosion();
+      playExplosionSound();
+      
+      setTimeout(() => {
+        // Animação 2: Papel queimado emerge do fogo
+        showBurnedPaper(name);
+        playPaperSound();
+        
+        setTimeout(() => {
+          // Animação 3: Carta de Hogwarts aparece
+          showHogwartsLetter(name);
+        }, 1500);
+      }, 2000);
+    }
+    
+    function createIntenseBlueFlames() {
+      const gobletDisplay = document.getElementById('gobletDisplay');
+      
+      // Criar múltiplas ondas de chamas azuis
+      for (let wave = 0; wave < 3; wave++) {
+        setTimeout(() => {
+          const flameWave = document.createElement('div');
+          flameWave.style.position = 'absolute';
+          flameWave.style.top = '50%';
+          flameWave.style.left = '50%';
+          flameWave.style.width = '100%';
+          flameWave.style.height = '100%';
+          flameWave.style.pointerEvents = 'none';
+          
+          const numFlames = 16;
+          for (let i = 0; i < numFlames; i++) {
+            const flame = document.createElement('div');
+            flame.style.position = 'absolute';
+            flame.style.width = '30px';
+            flame.style.height = '60px';
+            flame.style.background = 'linear-gradient(to top, #0000CD, #4169E1, #87CEEB, #FFF)';
+            flame.style.borderRadius = '50% 50% 50% 50% / 60% 60% 40% 40%';
+            flame.style.boxShadow = '0 0 30px #4169E1, 0 0 60px #4169E1';
+            
+            const angle = (Math.PI * 2 * i) / numFlames;
+            const startRadius = 80;
+            const endRadius = 200;
+            const x = Math.cos(angle) * startRadius;
+            const y = Math.sin(angle) * startRadius;
+            
+            flame.style.left = `calc(50% + ${x}px)`;
+            flame.style.top = `calc(50% + ${y}px)`;
+            flame.style.transform = 'translate(-50%, -50%)';
+            flame.style.opacity = '0';
+            flame.style.transition = 'all 1.5s ease-out';
+            
+            flameWave.appendChild(flame);
+            
+            setTimeout(() => {
+              flame.style.opacity = '1';
+              const endX = Math.cos(angle) * endRadius;
+              const endY = Math.sin(angle) * endRadius - 100;
+              flame.style.left = `calc(50% + ${endX}px)`;
+              flame.style.top = `calc(50% + ${endY}px)`;
+              flame.style.height = '120px';
+            }, 50);
+          }
+          
+          gobletDisplay.appendChild(flameWave);
+          
+          setTimeout(() => {
+            flameWave.remove();
+          }, 2000);
+        }, wave * 600);
+      }
+    }
+    
+    function createMassiveGoldenExplosion() {
+      const gobletDisplay = document.getElementById('gobletDisplay');
+      
+      // Criar círculos de energia expandindo
+      for (let ring = 0; ring < 5; ring++) {
+        setTimeout(() => {
+          const energyRing = document.createElement('div');
+          energyRing.style.position = 'absolute';
+          energyRing.style.top = '50%';
+          energyRing.style.left = '50%';
+          energyRing.style.width = '50px';
+          energyRing.style.height = '50px';
+          energyRing.style.border = '4px solid #FFD700';
+          energyRing.style.borderRadius = '50%';
+          energyRing.style.transform = 'translate(-50%, -50%)';
+          energyRing.style.boxShadow = '0 0 40px #FFD700, inset 0 0 40px #FFD700';
+          energyRing.style.opacity = '1';
+          energyRing.style.transition = 'all 1.5s ease-out';
+          energyRing.style.pointerEvents = 'none';
+          
+          gobletDisplay.appendChild(energyRing);
+          
+          setTimeout(() => {
+            energyRing.style.width = '400px';
+            energyRing.style.height = '400px';
+            energyRing.style.opacity = '0';
+          }, 50);
+          
+          setTimeout(() => {
+            energyRing.remove();
+          }, 1600);
+        }, ring * 200);
+      }
+      
+      // Criar explosão de partículas douradas em todas as direções
+      const numParticles = 80;
+      for (let i = 0; i < numParticles; i++) {
+        const particle = document.createElement('div');
+        particle.style.position = 'absolute';
+        particle.style.top = '50%';
+        particle.style.left = '50%';
+        particle.style.width = '8px';
+        particle.style.height = '8px';
+        particle.style.background = '#FFD700';
+        particle.style.borderRadius = '50%';
+        particle.style.boxShadow = '0 0 15px #FFD700';
+        particle.style.transform = 'translate(-50%, -50%)';
+        particle.style.opacity = '1';
+        particle.style.transition = 'all 2s ease-out';
+        particle.style.pointerEvents = 'none';
+        
+        gobletDisplay.appendChild(particle);
+        
+        const angle = (Math.PI * 2 * i) / numParticles;
+        const distance = 150 + Math.random() * 150;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        
+        setTimeout(() => {
+          particle.style.left = `calc(50% + ${tx}px)`;
+          particle.style.top = `calc(50% + ${ty}px)`;
+          particle.style.opacity = '0';
+          particle.style.width = '3px';
+          particle.style.height = '3px';
+        }, 50);
+        
+        setTimeout(() => {
+          particle.remove();
+        }, 2100);
+      }
+    }
+    
+    function playExplosionSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Som de explosão mágica
+        const oscillator = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        
+        oscillator.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(ctx.destination);
+        
+        oscillator.type = 'sawtooth';
+        oscillator.frequency.setValueAtTime(200, ctx.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(50, ctx.currentTime + 0.5);
+        
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(2000, ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.5);
+        
+        gainNode.gain.setValueAtTime(0.15, ctx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
+        
+        oscillator.start(ctx.currentTime);
+        oscillator.stop(ctx.currentTime + 0.5);
+      } catch (e) {}
+    }
+    
+    function playPaperSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        const oscillator = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(ctx.destination);
+        
+        oscillator.type = 'triangle';
+        oscillator.frequency.setValueAtTime(600, ctx.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.3);
+        
+        gainNode.gain.setValueAtTime(0.08, ctx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+        
+        oscillator.start(ctx.currentTime);
+        oscillator.stop(ctx.currentTime + 0.3);
+      } catch (e) {}
+    }
+
+    function createBlueFireRing() {
+      const gobletDisplay = document.getElementById('gobletDisplay');
+      const fireRing = document.createElement('div');
+      fireRing.className = 'blue-fire-ring';
+      
+      const numFlames = 24;
+      for (let i = 0; i < numFlames; i++) {
+        const flame = document.createElement('div');
+        flame.className = 'fire-flame';
+        
+        const angle = (Math.PI * 2 * i) / numFlames;
+        const radius = 150;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+        
+        flame.style.left = `calc(50% + ${x}px)`;
+        flame.style.top = `calc(50% + ${y}px)`;
+        flame.style.transform = `translate(-50%, -50%) rotate(${(angle * 180) / Math.PI}deg)`;
+        flame.style.animationDelay = `${i * 0.05}s`;
+        
+        fireRing.appendChild(flame);
+      }
+      
+      gobletDisplay.appendChild(fireRing);
+      
+      setTimeout(() => {
+        fireRing.remove();
+      }, 3000);
+    }
+
+    function createGoldenSparks() {
+      const gobletDisplay = document.getElementById('gobletDisplay');
+      const sparksContainer = document.createElement('div');
+      sparksContainer.className = 'golden-sparks';
+      
+      for (let i = 0; i < 30; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        
+        const angle = (Math.PI * 2 * i) / 30;
+        const distance = 100 + Math.random() * 100;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 50;
+        
+        spark.style.setProperty('--tx', tx + 'px');
+        spark.style.setProperty('--ty', ty + 'px');
+        spark.style.animationDelay = (i * 0.05) + 's';
+        
+        sparksContainer.appendChild(spark);
+      }
+      
+      gobletDisplay.appendChild(sparksContainer);
+      
+      setTimeout(() => {
+        sparksContainer.remove();
+      }, 1500);
+    }
+
+    function playFlameSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Som de chamas mágicas intensas
+        const oscillator1 = ctx.createOscillator();
+        const oscillator2 = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        
+        oscillator1.connect(filter);
+        oscillator2.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(ctx.destination);
+        
+        // Primeira camada - grave
+        oscillator1.type = 'triangle';
+        oscillator1.frequency.setValueAtTime(150, ctx.currentTime);
+        oscillator1.frequency.exponentialRampToValueAtTime(80, ctx.currentTime + 1.2);
+        
+        // Segunda camada - agudo crepitante
+        oscillator2.type = 'square';
+        oscillator2.frequency.setValueAtTime(300, ctx.currentTime);
+        oscillator2.frequency.exponentialRampToValueAtTime(500, ctx.currentTime + 0.8);
+        oscillator2.frequency.exponentialRampToValueAtTime(200, ctx.currentTime + 1.2);
+        
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(800, ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 1.2);
+        filter.Q.setValueAtTime(2, ctx.currentTime);
+        
+        gainNode.gain.setValueAtTime(0, ctx.currentTime);
+        gainNode.gain.linearRampToValueAtTime(0.12, ctx.currentTime + 0.1);
+        gainNode.gain.linearRampToValueAtTime(0.1, ctx.currentTime + 0.6);
+        gainNode.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.2);
+        
+        oscillator1.start(ctx.currentTime);
+        oscillator1.stop(ctx.currentTime + 1.2);
+        oscillator2.start(ctx.currentTime);
+        oscillator2.stop(ctx.currentTime + 1.2);
+      } catch (e) {}
+    }
+
+    function showBurnedPaper(name) {
+      const gobletDisplay = document.getElementById('gobletDisplay');
+      const paper = document.createElement('div');
+      paper.className = 'burned-paper';
+      paper.textContent = name;
+      
+      paper.style.boxShadow = 'inset 0 0 20px rgba(139, 69, 19, 0.8), 0 10px 30px rgba(0, 0, 0, 0.8)';
+      
+      gobletDisplay.appendChild(paper);
+    }
+
+    function showHogwartsLetter(name) {
+      const letter = document.createElement('div');
+      letter.className = 'hogwarts-letter';
+      letter.innerHTML = `
+        <div class="letter-seal-top">🦉</div>
+        <div class="letter-text">
+          <h2 style="text-align: center; color: #8B0000; font-family: 'Cinzel', serif; margin-bottom: 15px; font-size: 18px;">
+            ESCOLA DE MAGIA E BRUXARIA DE HOGWARTS
+          </h2>
+          <p style="font-size: 15px; margin-bottom: 12px;">
+            Prezado(a) <strong>${name}</strong>,
+          </p>
+          <p style="font-size: 14px; margin-bottom: 12px;">
+            É com grande satisfação que informamos que o <strong>Cálice de Fogo</strong> reconheceu sua coragem e determinação.
+          </p>
+          <p style="font-size: 14px; margin-bottom: 12px;">
+            Você foi oficialmente <strong>SELECIONADO(A)</strong> para participar do <strong>TORNEIO TRIBRUXO - Edição Aniversário de 20 Anos</strong>.
+          </p>
+          <p style="font-size: 14px; margin-bottom: 12px;">
+            Prepare-se para enfrentar 6 desafios mágicos que testarão seu conhecimento sobre o mundo bruxo.
+          </p>
+          <p style="font-size: 14px; margin-bottom: 15px;">
+            Que a magia esteja com você!
+          </p>
+          <div style="text-align: right; font-style: italic; font-size: 14px; margin-top: 15px;">
+            <strong>Ministério da Magia</strong><br>
+            Departamento de Jogos e Esportes Mágicos
+          </div>
+        </div>
+        <button class="letter-continue-btn" id="startTournamentBtn">Aceitar e Começar o Torneio</button>
+      `;
+      
+      document.body.appendChild(letter);
+      
+      document.getElementById('startTournamentBtn').addEventListener('click', () => {
+        playClickSound();
+        letter.remove();
+        startQuiz();
+      });
+    }
+
+    function spinWheel() {
+      isSpinning = true;
+      const spinBtn = document.getElementById('spinButton');
+      spinBtn.disabled = true;
+      
+      const wheelSvg = document.getElementById('wheelSvg');
+      const spins = 5 + Math.random() * 3;
+      const extraDegrees = Math.random() * 360;
+      const totalRotation = wheelRotation + (spins * 360) + extraDegrees;
+      
+      wheelSvg.style.transform = `rotate(${totalRotation}deg)`;
+      wheelRotation = totalRotation % 360;
+      
+      setTimeout(() => {
+        const normalizedRotation = (360 - (wheelRotation % 360)) % 360;
+        const section = Math.floor(normalizedRotation / 45);
+        
+        const isAccepted = section % 2 === 0;
+        
+        if (isAccepted) {
+          showChessChallenge();
+        } else {
+          showRejectionMessage();
+        }
+        
+        isSpinning = false;
+        spinBtn.disabled = false;
+      }, 4000);
+    }
+
+    function showChessChallenge() {
+      const modal = document.getElementById('challengeModal');
+      const content = document.getElementById('challengeContent');
+      
+      content.innerHTML = `
+        <h2 class="challenge-title">🏰 Desafio de Xadrez Bruxo</h2>
+        <div class="chess-info">
+          <p style="font-size: 20px; color: #e8e8e8; margin-bottom: 20px;">
+            Ron Weasley te desafia para uma partida de xadrez!<br>
+            Vença para provar que é digno do Torneio Tribruxo.
+          </p>
+          <div class="chess-turn" id="chessTurn">Sua vez - Peças Brancas</div>
+        </div>
+        <div class="chess-board" id="chessBoard"></div>
+        <div class="challenge-buttons">
+          <button class="challenge-btn accept" id="acceptChess">Aceitar Desafio</button>
+          <button class="challenge-btn decline" id="declineChess">Recusar</button>
+        </div>
+      `;
+      
+      modal.classList.add('active');
+      
+      document.getElementById('acceptChess').addEventListener('click', () => {
+        playClickSound();
+        startChessGame();
+      });
+      
+      document.getElementById('declineChess').addEventListener('click', () => {
+        playClickSound();
+        modal.classList.remove('active');
+      });
+    }
+
+    function startChessGame() {
+      const board = document.getElementById('chessBoard');
+      board.innerHTML = '';
+      
+      const pieces = [
+        ['♜','♞','♝','♛','♚','♝','♞','♜'],
+        ['♟','♟','♟','♟','♟','♟','♟','♟'],
+        ['','','','','','','',''],
+        ['','','','','','','',''],
+        ['','','','','','','',''],
+        ['','','','','','','',''],
+        ['♙','♙','♙','♙','♙','♙','♙','♙'],
+        ['♖','♘','♗','♕','♔','♗','♘','♖']
+      ];
+      
+      let selectedSquare = null;
+      let playerTurn = true;
+      
+      for (let row = 0; row < 8; row++) {
+        for (let col = 0; col < 8; col++) {
+          const square = document.createElement('div');
+          square.className = `chess-square ${(row + col) % 2 === 0 ? 'light' : 'dark'}`;
+          square.textContent = pieces[row][col];
+          square.dataset.row = row;
+          square.dataset.col = col;
+          
+          square.addEventListener('click', () => {
+            if (!playerTurn) return;
+            
+            if (selectedSquare) {
+              const fromRow = parseInt(selectedSquare.dataset.row);
+              const fromCol = parseInt(selectedSquare.dataset.col);
+              const toRow = parseInt(square.dataset.row);
+              const toCol = parseInt(square.dataset.col);
+              
+              if (fromRow >= 6 && toRow < fromRow && square.textContent === '') {
+                square.textContent = selectedSquare.textContent;
+                selectedSquare.textContent = '';
+                selectedSquare.classList.remove('selected');
+                selectedSquare = null;
+                
+                setTimeout(() => {
+                  makeRonMove();
+                  checkWinCondition();
+                }, 1000);
+              } else {
+                selectedSquare.classList.remove('selected');
+                selectedSquare = null;
+              }
+            } else if (square.textContent && square.textContent.match(/[♙♖♘♗♕♔]/)) {
+              selectedSquare = square;
+              square.classList.add('selected');
+            }
+          });
+          
+          board.appendChild(square);
+        }
+      }
+      
+      function makeRonMove() {
+        const squares = Array.from(board.children);
+        const blackPieces = squares.filter(s => s.textContent.match(/[♟♜♞♝♛♚]/));
+        
+        if (blackPieces.length > 0) {
+          const randomPiece = blackPieces[Math.floor(Math.random() * blackPieces.length)];
+          const row = parseInt(randomPiece.dataset.row);
+          const col = parseInt(randomPiece.dataset.col);
+          
+          if (row < 7) {
+            const targetSquare = squares.find(s => 
+              parseInt(s.dataset.row) === row + 1 && 
+              parseInt(s.dataset.col) === col &&
+              s.textContent === ''
+            );
+            
+            if (targetSquare) {
+              targetSquare.textContent = randomPiece.textContent;
+              randomPiece.textContent = '';
+            }
+          }
+        }
+      }
+      
+      function checkWinCondition() {
+        const squares = Array.from(board.children);
+        const whitePieces = squares.filter(s => s.textContent.match(/[♙♖♘♗♕♔]/));
+        const blackPieces = squares.filter(s => s.textContent.match(/[♟♜♞♝♛♚]/));
+        
+        const whiteInTopRow = squares.filter(s => 
+          parseInt(s.dataset.row) === 0 && s.textContent === '♙'
+        );
+        
+        if (whiteInTopRow.length > 0 || blackPieces.length < 8) {
+          playerTurn = false;
+          setTimeout(() => {
+            showInvitationLetter();
+          }, 1000);
+        }
+      }
+    }
+
+    function showInvitationLetter() {
+      const modal = document.getElementById('challengeModal');
+      const content = document.getElementById('challengeContent');
+      
+      content.innerHTML = `
+        <div class="invitation-letter">
+          <div class="letter-seal">🦉</div>
+          <div class="letter-content">
+            <h2 style="text-align: center; color: #8B0000; font-family: 'Cinzel', serif; margin-bottom: 30px;">
+              CONVITE OFICIAL
+            </h2>
+            <p style="font-size: 18px; margin-bottom: 20px;">
+              Prezado(a) Bruxo(a),
+            </p>
+            <p style="font-size: 16px; margin-bottom: 20px;">
+              É com grande satisfação que o <strong>Cálice de Fogo</strong> reconhece sua coragem e habilidade demonstradas no Desafio de Xadrez Bruxo.
+            </p>
+            <p style="font-size: 16px; margin-bottom: 20px;">
+              Você foi oficialmente <strong>CONVIDADO</strong> a participar do <strong>TORNEIO TRIBRUXO - Edição Aniversário de 20 Anos</strong>.
+            </p>
+            <p style="font-size: 16px; margin-bottom: 20px;">
+              Prepare-se para enfrentar 6 desafios mágicos que testarão seu conhecimento sobre o mundo bruxo.
+            </p>
+            <p style="font-size: 16px; margin-bottom: 30px;">
+              Que a magia esteja com você!
+            </p>
+            <div class="letter-signature">
+              Ministério da Magia<br>
+              Departamento de Jogos e Esportes Mágicos
+            </div>
+          </div>
+        </div>
+        <div class="challenge-buttons">
+          <button class="challenge-btn accept" id="startTournament">Aceitar e Começar o Torneio</button>
+        </div>
+      `;
+      
+      document.getElementById('startTournament').addEventListener('click', () => {
+        playClickSound();
+        modal.classList.remove('active');
+        startQuiz();
+      });
+    }
+
+    function showRejectionMessage() {
+      const modal = document.getElementById('challengeModal');
+      const content = document.getElementById('challengeContent');
+      
+      content.innerHTML = `
+        <h2 class="challenge-title" style="color: #dc3545;">❌ Não Selecionado</h2>
+        <div style="text-align: center; padding: 40px;">
+          <p style="font-size: 22px; color: #e8e8e8; margin-bottom: 30px;">
+            O Cálice de Fogo não te escolheu desta vez...<br><br>
+            Mas não desista! Gire a roleta novamente e tente sua sorte!
+          </p>
+          <div style="font-size: 80px; margin: 30px 0;">🔥</div>
+        </div>
+        <div class="challenge-buttons">
+          <button class="challenge-btn accept" id="tryAgain">Tentar Novamente</button>
+        </div>
+      `;
+      
+      modal.classList.add('active');
+      
+      document.getElementById('tryAgain').addEventListener('click', () => {
+        playClickSound();
+        modal.classList.remove('active');
+      });
+    }
+
+    function startQuiz() {
+      showScreen('quizScreen');
+      currentQuestion = 0;
+      correctAnswers = 0;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      answered = false;
+      timeLeft = 15;
+      const question = tournamentQuestions[currentQuestion];
+      const progress = ((currentQuestion + 1) / tournamentQuestions.length) * 100;
+      
+      document.getElementById('progressFill').style.width = progress + '%';
+      document.getElementById('questionNumber').textContent = `Desafio ${currentQuestion + 1} de ${tournamentQuestions.length}`;
+      document.getElementById('questionText').textContent = question.question;
+      document.getElementById('timeLeft').textContent = timeLeft;
+      
+      const answersContainer = document.getElementById('answersContainer');
+      answersContainer.innerHTML = '';
+      
+      question.answers.forEach((answer, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'answer-btn';
+        btn.textContent = answer;
+        btn.addEventListener('click', () => {
+          playClickSound();
+          selectAnswer(index);
+        });
+        answersContainer.appendChild(btn);
+      });
+      
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      
+      timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById('timeLeft').textContent = timeLeft;
+        
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          if (!answered) {
+            selectAnswer(-1);
+          }
+        }
+      }, 1000);
+    }
+
+    function selectAnswer(index) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timer);
+      
+      const question = tournamentQuestions[currentQuestion];
+      const buttons = document.querySelectorAll('#answersContainer .answer-btn');
+      
+      if (index === question.correct) {
+        if (index >= 0) buttons[index].classList.add('correct');
+        correctAnswers++;
+      } else {
+        if (index >= 0) buttons[index].classList.add('incorrect');
+        buttons[question.correct].classList.add('correct');
+      }
+      
+      setTimeout(() => {
+        currentQuestion++;
+        if (currentQuestion < tournamentQuestions.length) {
+          showQuestion();
+        } else {
+          startRiddleChallenge();
+        }
+      }, 2000);
+    }
+
+    function startRiddleChallenge() {
+      showScreen('riddleScreen');
+      currentRiddle = 0;
+      riddleCorrectAnswers = 0;
+      showRiddle();
+    }
+
+    function showRiddle() {
+      riddleAnswered = false;
+      riddleTimeLeft = 20;
+      const riddle = riddleQuestions[currentRiddle];
+      const progress = ((currentRiddle + 1) / riddleQuestions.length) * 100;
+      
+      document.getElementById('riddleProgressFill').style.width = progress + '%';
+      document.getElementById('riddleQuestionNumber').textContent = `Charada ${currentRiddle + 1} de ${riddleQuestions.length}`;
+      document.getElementById('riddleTimeLeft').textContent = riddleTimeLeft;
+      
+      // Verificar se é a primeira charada (layout especial)
+      const isFirstRiddle = currentRiddle === 0;
+      const imagesRow = document.getElementById('riddleImagesRow');
+      const presenterLayout = document.getElementById('riddlePresenterLayout');
+      
+      if (isFirstRiddle) {
+        // Mostrar layout estilo apresentador
+        imagesRow.style.display = 'none';
+        presenterLayout.style.display = 'block';
+        
+        // Balão de fala com a charada
+        const speechText = document.getElementById('riddleSpeechText');
+        speechText.innerHTML = `
+          Um círculo de luz brilhante<br>
+          no chão se desenhou<br>
+          e quem se achou esperto,<br>
+          logo se queimou.<br>
+          Não é força, nem truque,<br>
+          nem magia apurada.<br>
+          Mas saber quando é hora...
+        `;
+        
+        // Imagem do Viktor Krum ao lado
+        const presenterImage = document.getElementById('riddlePresenterImage');
+        presenterImage.innerHTML = `<img src="https://lh3.googleusercontent.com/d/1pkqhmknhRB9xIXuSVoiVS1g3o1-3RZcM" 
+                     alt="Viktor Krum" 
+                     style="width: 100%; height: 100%; object-fit: contain;"
+                     onerror="this.src=''; this.alt='Imagem não disponível'; this.style.display='none';">`;
+      } else {
+        // Mostrar layout padrão (imagem + imagem)
+        imagesRow.style.display = 'flex';
+        presenterLayout.style.display = 'none';
+        
+        const img1Container = document.getElementById('riddleImage1');
+        const img2Container = document.getElementById('riddleImage2');
+        
+        if (riddle.image1Url) {
+          img1Container.innerHTML = `<img src="${riddle.image1Url}" alt="Imagem 1" onerror="this.src=''; this.alt='Imagem não carregou'; this.style.display='none';">`;
+        } else {
+          img1Container.innerHTML = riddle.image1;
+        }
+        
+        if (riddle.image2Url) {
+          img2Container.innerHTML = `<img src="${riddle.image2Url}" alt="Imagem 2" onerror="this.src=''; this.alt='Imagem não carregou'; this.style.display='none';">`;
+        } else {
+          img2Container.innerHTML = riddle.image2;
+        }
+      }
+      
+      document.getElementById('riddleText').textContent = riddle.question;
+      
+      const answerInput = document.getElementById('riddleAnswerInput');
+      answerInput.value = '';
+      answerInput.disabled = false;
+      answerInput.className = 'riddle-answer-input';
+      
+      const submitBtn = document.getElementById('riddleSubmitBtn');
+      submitBtn.disabled = false;
+      
+      const feedback = document.getElementById('riddleFeedback');
+      feedback.className = 'riddle-feedback';
+      feedback.textContent = '';
+      
+      startRiddleTimer();
+    }
+
+    function startRiddleTimer() {
+      clearInterval(riddleTimer);
+      
+      riddleTimer = setInterval(() => {
+        riddleTimeLeft--;
+        document.getElementById('riddleTimeLeft').textContent = riddleTimeLeft;
+        
+        if (riddleTimeLeft <= 0) {
+          clearInterval(riddleTimer);
+          if (!riddleAnswered) {
+            checkRiddleAnswer();
+          }
+        }
+      }, 1000);
+    }
+
+    document.getElementById('riddleSubmitBtn').addEventListener('click', () => {
+      if (!riddleAnswered) {
+        playClickSound();
+        checkRiddleAnswer();
+      }
+    });
+
+    document.getElementById('riddleAnswerInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' && !riddleAnswered) {
+        playClickSound();
+        checkRiddleAnswer();
+      }
+    });
+
+    function normalizeAnswer(text) {
+      return text.toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, '')
+        .trim();
+    }
+
+    function checkRiddleAnswer() {
+      if (riddleAnswered) return;
+      riddleAnswered = true;
+      clearInterval(riddleTimer);
+      
+      const riddle = riddleQuestions[currentRiddle];
+      const answerInput = document.getElementById('riddleAnswerInput');
+      const submitBtn = document.getElementById('riddleSubmitBtn');
+      const feedback = document.getElementById('riddleFeedback');
+      
+      const userAnswer = normalizeAnswer(answerInput.value);
+      const correctAnswer = normalizeAnswer(riddle.correctAnswer);
+      
+      answerInput.disabled = true;
+      submitBtn.disabled = true;
+      
+      // Respostas aceitas para a primeira charada
+      const acceptedAnswers = [
+        'maior de idade',
+        'ser maior de idade',
+        'ter 18 anos',
+        '18 anos',
+        'maturidade',
+        'maioridade'
+      ];
+      
+      let isCorrect = false;
+      
+      // Verificar se é a primeira charada (índice 0)
+      if (currentRiddle === 0) {
+        isCorrect = acceptedAnswers.some(answer => normalizeAnswer(answer) === userAnswer);
+      } else {
+        isCorrect = userAnswer === correctAnswer;
+      }
+      
+      if (isCorrect) {
+        answerInput.classList.add('correct');
+        feedback.classList.add('show', 'correct');
+        feedback.textContent = `✓ Correto! A resposta é: ${riddle.correctAnswer}`;
+        riddleCorrectAnswers++;
+      } else {
+        answerInput.classList.add('incorrect');
+        feedback.classList.add('show', 'incorrect');
+        if (userAnswer === '') {
+          feedback.textContent = `✗ Tempo esgotado! A resposta correta era: ${riddle.correctAnswer}`;
+        } else {
+          feedback.textContent = `✗ Incorreto! A resposta correta era: ${riddle.correctAnswer}`;
+        }
+      }
+      
+      setTimeout(() => {
+        currentRiddle++;
+        if (currentRiddle < riddleQuestions.length) {
+          showRiddle();
+        } else {
+          showResults();
+        }
+      }, 3000);
+    }
+
+    function showResults() {
+      showScreen('resultScreen');
+      const container = document.getElementById('resultContainer');
+      
+      const totalQuestions = tournamentQuestions.length + riddleQuestions.length;
+      const totalCorrect = correctAnswers + riddleCorrectAnswers;
+      
+      if (totalCorrect === totalQuestions) {
+        const uniqueCode = generateUniqueCode();
+        
+        container.innerHTML = `
+          <h2 class="result-title success">🏆 Você Conquistou o Cálice! 🏆</h2>
+          <p class="result-message">
+            Sua alma provou ser digna.<br>
+            Você é o verdadeiro campeão do Torneio Tribruxo!<br><br>
+            <span style="color: #d4af37;">✨ Perguntas: ${correctAnswers}/${tournamentQuestions.length} | Charadas: ${riddleCorrectAnswers}/${riddleQuestions.length} ✨</span>
+          </p>
+          
+          <div style="background: linear-gradient(145deg, rgba(212, 175, 55, 0.2) 0%, rgba(0, 0, 0, 0.9) 100%);
+                      border: 3px solid #d4af37; border-radius: 20px; padding: 30px; margin: 30px 0;
+                      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(212, 175, 55, 0.3);">
+            <div style="font-size: 40px; margin-bottom: 15px;">🏆</div>
+            <h3 style="color: #d4af37; font-size: 24px; margin-bottom: 15px;">Código do Campeão</h3>
+            <div style="background: rgba(0, 0, 0, 0.8); border: 2px solid #ffd700; border-radius: 12px;
+                        padding: 15px; font-size: 20px; font-weight: bold; color: #ffd700;
+                        font-family: 'Courier New', monospace; letter-spacing: 2px;">${uniqueCode}</div>
+          </div>
+          
+          <div style="background: rgba(212, 175, 55, 0.1); border: 2px solid #d4af37; border-radius: 15px;
+                      padding: 25px; margin: 30px 0; text-align: left;">
+            <h3 style="color: #d4af37; font-size: 22px; text-align: center; margin-bottom: 15px;">🎉 Como Participar do Sorteio</h3>
+            <p style="color: #e8e8e8; font-size: 16px; line-height: 1.6;">
+              <strong>1.</strong> Complete todas as tarefas do Torneio Tribruxo para conquistar a Taça.<br><br>
+              <strong>2.</strong> Ao vencer, copie o código e poste no seu feed com a foto da taça marcando <strong>@grupocinevideira</strong> no Instagram.<br><br>
+              <strong>3.</strong> Concorra a um par de ingressos válidos durante todo o ano de 2025 para qualquer filme em qualquer dia.<br><br>
+              🎁 <strong>Sorteio:</strong> 16/11/2025<br>
+              📢 <strong>Resultado:</strong> Instagram do Grupo Cine Videira
+            </p>
+          </div>
+          
+          <button class="continue-btn" onclick="location.reload()">Jogar Novamente</button>
+        `;
+      } else {
+        container.innerHTML = `
+          <h2 class="result-title" style="color: #e74c3c;">⚔️ Você Foi Quase Digno</h2>
+          <p class="result-message">
+            Nem toda jornada termina na glória.<br>
+            Você acertou ${totalCorrect} de ${totalQuestions} desafios.<br>
+            <span style="color: #d4af37;">Perguntas: ${correctAnswers}/${tournamentQuestions.length} | Charadas: ${riddleCorrectAnswers}/${riddleQuestions.length}</span><br><br>
+            Tente novamente para conquistar o Cálice!
+          </p>
+          <div style="font-size: 80px; margin: 40px 0;">🔥</div>
+          <p style="font-size: 18px; color: #d4af37; margin: 20px 0;">
+            Acerte todos os desafios para ser o campeão!
+          </p>
+          <button class="continue-btn" onclick="location.reload()">Tentar Novamente</button>
+        `;
+      }
+    }
+
+    function generateUniqueCode() {
+      const timestamp = Date.now().toString(36);
+      const random = Math.random().toString(36).substr(2, 5);
+      return `TRI-${timestamp}-${random}`.toUpperCase();
+    }
+
+    function playClickSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(ctx.destination);
+        
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(800, ctx.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(400, ctx.currentTime + 0.1);
+        
+        gainNode.gain.setValueAtTime(0.15, ctx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
+        
+        oscillator.start(ctx.currentTime);
+        oscillator.stop(ctx.currentTime + 0.1);
+      } catch (e) {}
+    }
+
+    function updateRiddleImages(config) {
+      riddleQuestions = defaultRiddleQuestions.map((riddle, index) => {
+        const riddleNum = index + 1;
+        const img1Url = config[`riddle${riddleNum}_image1`] || defaultConfig[`riddle${riddleNum}_image1`];
+        const img2Url = config[`riddle${riddleNum}_image2`] || defaultConfig[`riddle${riddleNum}_image2`];
+        
+        return {
+          ...riddle,
+          image1Url: img1Url,
+          image2Url: img2Url
+        };
+      });
+    }
+
+    async function onConfigChange(config) {
+      const titleElement = document.getElementById('tournamentTitle');
+      const subtitleElement = document.getElementById('tournamentSubtitle');
+
+      if (titleElement) {
+        titleElement.textContent = config.tournament_title || defaultConfig.tournament_title;
+      }
+      if (subtitleElement) {
+        subtitleElement.textContent = config.tournament_subtitle || defaultConfig.tournament_subtitle;
+      }
+      
+      updateRiddleImages(config);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["tournament_title", config.tournament_title || defaultConfig.tournament_title],
+          ["tournament_subtitle", config.tournament_subtitle || defaultConfig.tournament_subtitle],
+          ["riddle1_image1", config.riddle1_image1 || defaultConfig.riddle1_image1],
+          ["riddle1_image2", config.riddle1_image2 || defaultConfig.riddle1_image2],
+          ["riddle2_image1", config.riddle2_image1 || defaultConfig.riddle2_image1],
+          ["riddle2_image2", config.riddle2_image2 || defaultConfig.riddle2_image2],
+          ["riddle3_image1", config.riddle3_image1 || defaultConfig.riddle3_image1],
+          ["riddle3_image2", config.riddle3_image2 || defaultConfig.riddle3_image2],
+          ["riddle4_image1", config.riddle4_image1 || defaultConfig.riddle4_image1],
+          ["riddle4_image2", config.riddle4_image2 || defaultConfig.riddle4_image2]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99d124aa07e5544c',t:'MTc2Mjg5OTI3My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
